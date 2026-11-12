@@ -1,0 +1,10 @@
+{
+  "name": "beejtobaazar",
+  "version": "1.0.0",
+  "description": "BeejToBaazar AI Crop Disease Scanner",
+  "scripts": {
+    "start": "start.bat",
+    "dev:backend": "cd backend && node server.js",
+    "dev:frontend": "cd frontend && npm run dev"
+  }
+}
