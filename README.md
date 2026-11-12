@@ -1,0 +1,1 @@
+An AI-powered agritech platform that empowers farmers through machine-learning-based crop disease detection, computer vision, crop marketplace services, real-time weather information, Mandi prices, and smart agricultural recommendations.
