@@ -1,0 +1,24 @@
+{
+  "name": "beejtobaazar-backend",
+  "version": "1.0.0",
+  "description": "Backend API and AI Disease Classification Engine for BeejToBaazar",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.35.5"
+  },
+  "overrides": {
+    "qs": "^6.17.1"
+  }
+}

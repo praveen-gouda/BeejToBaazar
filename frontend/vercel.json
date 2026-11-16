@@ -1,0 +1,26 @@
+{
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/home", "destination": "/" },
+    { "source": "/scanner", "destination": "/" },
+    { "source": "/soil-health", "destination": "/" },
+    { "source": "/soil-health/risk", "destination": "/" },
+    { "source": "/soil-health/history", "destination": "/" },
+    { "source": "/soil-health/ai-assessment", "destination": "/" },
+    { "source": "/soil-health/soil-report", "destination": "/" },
+    { "source": "/mandi", "destination": "/" },
+    { "source": "/marketplace", "destination": "/" },
+    { "source": "/weather", "destination": "/" },
+    { "source": "/knowledge", "destination": "/" },
+    { "source": "/videos", "destination": "/" },
+    { "source": "/products", "destination": "/" },
+    { "source": "/profile", "destination": "/" },
+    { "source": "/auth", "destination": "/" },
+    { "source": "/privacy-policy", "destination": "/" },
+    { "source": "/terms-of-service", "destination": "/" },
+    { "source": "/ai-safety-policy", "destination": "/" }
+  ]
+}

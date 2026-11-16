@@ -1,0 +1,254 @@
+import React, { useState } from 'react';
+import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, Truck, CreditCard } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { placeOrder } from '../../api/client';
+
+export default function CartDrawer({ isOpen, onClose }) {
+  const { cart, removeFromCart, clearCart, cartTotal, user, showToast } = useAuth();
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [deliveryAddress, setDeliveryAddress] = useState(user?.location || 'Village Post, District Mandi Center');
+  const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery (Kisan COD)');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [orderSuccess, setOrderSuccess] = useState(null);
+
+  if (!isOpen) return null;
+
+  const handleCheckout = async (e) => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+
+    setIsSubmitting(true);
+    try {
+      const response = await placeOrder({
+        items: cart,
+        deliveryAddress,
+        farmerName: user?.name || 'Farmer',
+        farmerPhone: user?.mobile || '+91 98234 56789',
+        paymentMethod
+      });
+
+      if (response.success) {
+        setOrderSuccess(response.order);
+        clearCart();
+        showToast('Order confirmed! Kisan Delivery dispatching.', 'success');
+      }
+    } catch (error) {
+      showToast('Order failed. Please try again.', 'warning');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+      <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+        <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+          {/* Header */}
+          <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-agri-50">
+            <div className="flex items-center gap-2">
+              <div className="p-2 rounded-lg bg-agri-600 text-white">
+                <ShoppingBag className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 font-display">Kisan Agri-Cart</h3>
+                <p className="text-xs text-slate-500">{cart.length} unique products</p>
+              </div>
+            </div>
+            <button
+              onClick={onClose}
+              className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Body */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            {orderSuccess ? (
+              <div className="p-6 text-center space-y-4">
+                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-glow">
+                  <ShieldCheck className="w-8 h-8" />
+                </div>
+                <h4 className="text-xl font-bold text-slate-900 font-display">
+                  Order Successfully Placed!
+                </h4>
+                <p className="text-sm text-slate-600">
+                  Order ID: <span className="font-mono font-semibold text-agri-700">{orderSuccess.orderId}</span>
+                </p>
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-left text-xs space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Recipient:</span>
+                    <span className="font-semibold text-slate-800">{orderSuccess.farmerName}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Mobile:</span>
+                    <span className="font-semibold text-slate-800">{orderSuccess.farmerPhone}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Total Payable:</span>
+                    <span className="font-bold text-emerald-700">₹{orderSuccess.totalAmount}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Payment:</span>
+                    <span className="font-semibold text-slate-800">{orderSuccess.paymentMethod}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Estimated Delivery:</span>
+                    <span className="font-semibold text-agri-600">Within 24-48 Hours</span>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    setOrderSuccess(null);
+                    setIsCheckingOut(false);
+                    onClose();
+                  }}
+                  className="w-full py-3 bg-agri-600 text-white rounded-xl font-semibold text-sm hover:bg-agri-700 transition shadow-glow"
+                >
+                  Continue Shopping
+                </button>
+              </div>
+            ) : cart.length === 0 ? (
+              <div className="py-16 text-center space-y-3">
+                <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto" />
+                <p className="font-medium text-slate-600">Your Kisan Cart is empty</p>
+                <p className="text-xs text-slate-400 max-w-xs mx-auto">
+                  Browse our certified bio-fungicides, micronutrients, and crop medicines to add items.
+                </p>
+              </div>
+            ) : isCheckingOut ? (
+              <form onSubmit={handleCheckout} className="space-y-4">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-700">Delivery Address / Village</label>
+                  <textarea
+                    required
+                    value={deliveryAddress}
+                    onChange={(e) => setDeliveryAddress(e.target.value)}
+                    rows={3}
+                    className="w-full text-xs p-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-agri-500 focus:outline-none"
+                    placeholder="Enter village, post office, taluk, pin code"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-slate-700">Payment Method</label>
+                  <div className="space-y-2">
+                    {[
+                      { id: 'cod', label: 'Cash on Delivery (Kisan COD)', icon: Truck, note: 'Pay cash when products arrive at farm' },
+                      { id: 'kcc', label: 'Kisan Credit Card / UPI', icon: CreditCard, note: 'Pay via RuPay KCC or UPI app' }
+                    ].map(pm => (
+                      <label
+                        key={pm.id}
+                        className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                          paymentMethod.includes(pm.id.toUpperCase()) || paymentMethod.includes('Cash') && pm.id === 'cod'
+                            ? 'border-agri-500 bg-agri-50/50'
+                            : 'border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="payment"
+                          checked={paymentMethod.includes(pm.id.toUpperCase()) || (paymentMethod.includes('Cash') && pm.id === 'cod')}
+                          onChange={() => setPaymentMethod(pm.label)}
+                          className="mt-1 text-agri-600 focus:ring-agri-500"
+                        />
+                        <div>
+                          <p className="text-xs font-bold text-slate-900">{pm.label}</p>
+                          <p className="text-[11px] text-slate-500">{pm.note}</p>
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                  <div className="flex justify-between text-slate-500">
+                    <span>Items Total:</span>
+                    <span className="font-semibold text-slate-800">₹{cartTotal}</span>
+                  </div>
+                  <div className="flex justify-between text-slate-500">
+                    <span>Farm Gate Delivery:</span>
+                    <span className="font-semibold text-emerald-600">FREE (Kisan Promo)</span>
+                  </div>
+                  <div className="border-t border-slate-200 pt-1.5 flex justify-between font-bold text-slate-900 text-sm">
+                    <span>Total Amount:</span>
+                    <span className="text-agri-700">₹{cartTotal}</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsCheckingOut(false)}
+                    className="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition"
+                  >
+                    Back to Cart
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="flex-1 py-2.5 rounded-xl bg-agri-600 hover:bg-agri-700 text-white text-xs font-bold transition shadow-glow disabled:opacity-50"
+                  >
+                    {isSubmitting ? 'Placing Order...' : 'Confirm Order'}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              cart.map(item => (
+                <div
+                  key={item.id}
+                  className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80 hover:border-slate-300 transition"
+                >
+                  <img
+                    src={item.image}
+                    alt={`${item.name} (${item.packSize || item.category}) in Kisan cart`}
+                    className="w-16 h-16 rounded-lg object-contain bg-white border border-slate-200 shrink-0 p-1"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h5 className="text-xs font-bold text-slate-900 truncate">
+                      {item.name}
+                    </h5>
+                    <p className="text-[11px] text-slate-500 truncate">
+                      {item.activeIngredient || item.packSize}
+                    </p>
+                    <div className="flex items-center justify-between mt-1">
+                      <span className="text-xs font-bold text-agri-700">
+                        ₹{item.price} <span className="text-[10px] text-slate-400 font-normal">x {item.quantity}</span>
+                      </span>
+                      <button
+                        onClick={() => removeFromCart(item.id)}
+                        className="text-slate-400 hover:text-red-500 transition p-1"
+                        title="Remove"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Footer actions */}
+          {!orderSuccess && cart.length > 0 && !isCheckingOut && (
+            <div className="p-4 border-t border-slate-200 bg-slate-50 space-y-3">
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-xs text-slate-500">Total Order Value:</span>
+                  <p className="text-lg font-bold text-slate-900">₹{cartTotal}</p>
+                </div>
+                <button
+                  onClick={() => setIsCheckingOut(true)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-agri-600 hover:bg-agri-700 text-white font-bold text-sm transition shadow-glow"
+                >
+                  Proceed to Checkout
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

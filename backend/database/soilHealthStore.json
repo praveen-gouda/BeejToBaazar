@@ -1,0 +1,561 @@
+{
+  "soil_assessments": [
+    {
+      "id": "soil-asm-1794764138256-967",
+      "user_id": "farmer-101",
+      "soil_image": null,
+      "soil_type": "Black Cotton Soil",
+      "confidence": 0.87,
+      "crop": "Cotton",
+      "previous_crop": "None",
+      "water_availability": "High",
+      "irrigation": "Drip",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Don't know",
+      "crop_problems": "No",
+      "risk_answers": {},
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-11-15T17:35:38.256Z"
+    },
+    {
+      "id": "soil-asm-1794763976181-737",
+      "user_id": "farmer-101",
+      "soil_image": null,
+      "soil_type": "Black Cotton Soil",
+      "confidence": 0.87,
+      "crop": "Cotton",
+      "previous_crop": "None",
+      "water_availability": "High",
+      "irrigation": "Drip",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Don't know",
+      "crop_problems": "No",
+      "risk_answers": {},
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-11-15T17:32:56.181Z"
+    },
+    {
+      "id": "soil-asm-1791798900716-958",
+      "user_id": "farmer-1791798460689",
+      "soil_image": "blob:http://localhost:5173/0abeed6f-c627-40bf-9b41-84bd6f5704fe",
+      "soil_type": "Clay Soil",
+      "confidence": 0.82,
+      "crop": "Paddy",
+      "previous_crop": "None",
+      "water_availability": "Medium",
+      "irrigation": "Borewell",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Urea",
+      "crop_problems": "No",
+      "risk_answers": {
+        "farmProximity": "None",
+        "hasRiskProximity": false
+      },
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-10-12T09:55:00.716Z"
+    },
+    {
+      "id": "soil-asm-1791452582239-365",
+      "user_id": "farmer-1791444421599",
+      "soil_image": "blob:http://localhost:5173/0556a8e9-d602-4f0f-9101-ca4cc03df7a7",
+      "soil_type": "Clay Soil",
+      "confidence": 0.82,
+      "crop": "Paddy",
+      "previous_crop": "None",
+      "water_availability": "Medium",
+      "irrigation": "Borewell",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Urea",
+      "crop_problems": "No",
+      "risk_answers": {
+        "farmProximity": "None",
+        "hasRiskProximity": false
+      },
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-10-08T09:43:02.239Z"
+    },
+    {
+      "id": "soil-asm-1791444616707-683",
+      "user_id": "farmer-1791444421599",
+      "soil_image": "blob:http://localhost:5173/d4621f75-c0e9-4685-8633-8183eb28332f",
+      "soil_type": "Clay Soil",
+      "confidence": 0.82,
+      "crop": "Paddy",
+      "previous_crop": "None",
+      "water_availability": "Medium",
+      "irrigation": "Borewell",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Urea",
+      "crop_problems": "No",
+      "risk_answers": {
+        "farmProximity": "None",
+        "hasRiskProximity": false
+      },
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-10-08T07:30:16.707Z"
+    },
+    {
+      "id": "soil-asm-1791427998569-287",
+      "user_id": "farmer-101",
+      "soil_image": "blob:http://localhost:5173/c8879aed-7f1d-4796-ac7a-682c76e7e9f3",
+      "soil_type": "Clay Soil",
+      "confidence": 0.82,
+      "crop": "Paddy",
+      "previous_crop": "None",
+      "water_availability": "Medium",
+      "irrigation": "Borewell",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Urea",
+      "crop_problems": "No",
+      "risk_answers": {
+        "farmProximity": "None",
+        "hasRiskProximity": false
+      },
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-10-08T02:53:18.569Z"
+    },
+    {
+      "id": "soil-asm-1790160909783-462",
+      "user_id": "farmer-101",
+      "soil_image": "blob:http://localhost:5173/8994b4e5-55c4-4d1b-a603-22eaef6341a7",
+      "soil_type": "Clay Soil",
+      "confidence": 0.82,
+      "crop": "Paddy",
+      "previous_crop": "None",
+      "water_availability": "Medium",
+      "irrigation": "Borewell",
+      "previous_crop_condition": "Average",
+      "fertilizer_history": "Urea",
+      "crop_problems": "No",
+      "risk_answers": {
+        "farmProximity": "None",
+        "hasRiskProximity": false
+      },
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-09-23T10:55:09.783Z"
+    },
+    {
+      "id": "soil-asm-101",
+      "user_id": "farmer-101",
+      "soil_image": "https://images.unsplash.com/photo-1592417817098-8f3d6eb228cc?auto=format&fit=crop&w=600&q=80",
+      "soil_type": "Black Soil",
+      "confidence": 0.88,
+      "crop": "g",
+      "previous_crop": "Soybean",
+      "water_availability": "Medium",
+      "irrigation": "Drip",
+      "previous_crop_condition": "Good",
+      "fertilizer_history": "DAP, Organic manure",
+      "crop_problems": "No",
+      "risk_answers": {
+        "industrialNearby": false,
+        "miningNearby": false,
+        "wasteDumping": false,
+        "pollutedWater": false,
+        "repeatedFailure": false,
+        "knownContamination": false
+      },
+      "assessment_type": "AI preliminary assessment",
+      "created_at": "2026-09-20T06:57:54.496Z"
+    }
+  ],
+  "soil_reports": [
+    {
+      "id": "soil-rep-1790155495525-203",
+      "user_id": "farmer-101",
+      "file_url": null,
+      "report_type": "Government Soil Health Card",
+      "created_at": "2026-09-23T09:24:55.525Z"
+    },
+    {
+      "id": "soil-rep-1790146697856-966",
+      "user_id": "farmer-101",
+      "file_url": null,
+      "report_type": "Government Soil Health Card",
+      "created_at": "2026-09-23T06:58:17.856Z"
+    }
+  ],
+  "soil_parameters": [
+    {
+      "soil_report_id": "soil-rep-1790155495525-203",
+      "organic_carbon": 0.65,
+      "ph": 7.4,
+      "ec": 0.35,
+      "nitrogen": 240,
+      "phosphorus": 22,
+      "potassium": 310,
+      "sulphur": null,
+      "zinc": 0.55,
+      "iron": null,
+      "manganese": null,
+      "copper": null,
+      "boron": null
+    },
+    {
+      "soil_report_id": "soil-rep-1790146697856-966",
+      "organic_carbon": 0.65,
+      "ph": 7.4,
+      "ec": 0.35,
+      "nitrogen": 240,
+      "phosphorus": 22,
+      "potassium": 310,
+      "sulphur": null,
+      "zinc": 0.55,
+      "iron": null,
+      "manganese": null,
+      "copper": null,
+      "boron": null
+    }
+  ],
+  "heavy_metals": [
+    {
+      "soil_report_id": "soil-rep-1790155495525-203",
+      "lead": 45,
+      "cadmium": null,
+      "mercury": null,
+      "chromium": null
+    },
+    {
+      "soil_report_id": "soil-rep-1790146697856-966",
+      "lead": 45,
+      "cadmium": null,
+      "mercury": null,
+      "chromium": null
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec-1794764138256-3",
+      "assessment_id": "soil-asm-1794764138256-967",
+      "crop": "Cotton",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-11-15T17:35:38.256Z"
+    },
+    {
+      "id": "rec-1794764138256-2",
+      "assessment_id": "soil-asm-1794764138256-967",
+      "crop": "Cotton",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Cotton, balance nitrogen with potassium during square formation and boll development. Over-fertilizing nitrogen produces excessive leaves that attract bollworms and sucking pests.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-11-15T17:35:38.256Z"
+    },
+    {
+      "id": "rec-1794764138256-1",
+      "assessment_id": "soil-asm-1794764138256-967",
+      "crop": "Cotton",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Cotton. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-11-15T17:35:38.256Z"
+    },
+    {
+      "id": "rec-1794764138256-0",
+      "assessment_id": "soil-asm-1794764138256-967",
+      "crop": "Cotton",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Alluvial soils offer deep, fertile rooting profiles. Maintain good physical condition through balanced tillage and crop rotation to avoid hardpan formation below plough layer.",
+      "source": "ICAR Indo-Gangetic Plains Soil Research",
+      "created_at": "2026-11-15T17:35:38.256Z"
+    },
+    {
+      "id": "rec-1794763976181-3",
+      "assessment_id": "soil-asm-1794763976181-737",
+      "crop": "Cotton",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-11-15T17:32:56.181Z"
+    },
+    {
+      "id": "rec-1794763976181-2",
+      "assessment_id": "soil-asm-1794763976181-737",
+      "crop": "Cotton",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Cotton, balance nitrogen with potassium during square formation and boll development. Over-fertilizing nitrogen produces excessive leaves that attract bollworms and sucking pests.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-11-15T17:32:56.181Z"
+    },
+    {
+      "id": "rec-1794763976181-1",
+      "assessment_id": "soil-asm-1794763976181-737",
+      "crop": "Cotton",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Cotton. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-11-15T17:32:56.181Z"
+    },
+    {
+      "id": "rec-1794763976181-0",
+      "assessment_id": "soil-asm-1794763976181-737",
+      "crop": "Cotton",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Alluvial soils offer deep, fertile rooting profiles. Maintain good physical condition through balanced tillage and crop rotation to avoid hardpan formation below plough layer.",
+      "source": "ICAR Indo-Gangetic Plains Soil Research",
+      "created_at": "2026-11-15T17:32:56.181Z"
+    },
+    {
+      "id": "rec-1791798900717-3",
+      "assessment_id": "soil-asm-1791798900716-958",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-10-12T09:55:00.717Z"
+    },
+    {
+      "id": "rec-1791798900717-2",
+      "assessment_id": "soil-asm-1791798900716-958",
+      "crop": "Paddy",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Paddy, split nitrogen application into 3 stages (basal, active tillering, and panicle initiation) rather than a single heavy application to avoid nitrogen loss and lodging. Use a leaf color chart (LCC) for real-time nitrogen need.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-12T09:55:00.717Z"
+    },
+    {
+      "id": "rec-1791798900717-1",
+      "assessment_id": "soil-asm-1791798900716-958",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Paddy. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-12T09:55:00.717Z"
+    },
+    {
+      "id": "rec-1791798900717-0",
+      "assessment_id": "soil-asm-1791798900716-958",
+      "crop": "Paddy",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Heavy clay soils can swell when wet and crack when dry. Avoid tilling or moving heavy machinery when wet to prevent severe subsoil compaction. Incorporate bulk organic matter to improve aeration.",
+      "source": "State Agricultural University (SAU) Agronomy Guide",
+      "created_at": "2026-10-12T09:55:00.717Z"
+    },
+    {
+      "id": "rec-1791452582239-3",
+      "assessment_id": "soil-asm-1791452582239-365",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-10-08T09:43:02.239Z"
+    },
+    {
+      "id": "rec-1791452582239-2",
+      "assessment_id": "soil-asm-1791452582239-365",
+      "crop": "Paddy",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Paddy, split nitrogen application into 3 stages (basal, active tillering, and panicle initiation) rather than a single heavy application to avoid nitrogen loss and lodging. Use a leaf color chart (LCC) for real-time nitrogen need.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-08T09:43:02.239Z"
+    },
+    {
+      "id": "rec-1791452582239-1",
+      "assessment_id": "soil-asm-1791452582239-365",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Paddy. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-08T09:43:02.239Z"
+    },
+    {
+      "id": "rec-1791452582239-0",
+      "assessment_id": "soil-asm-1791452582239-365",
+      "crop": "Paddy",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Heavy clay soils can swell when wet and crack when dry. Avoid tilling or moving heavy machinery when wet to prevent severe subsoil compaction. Incorporate bulk organic matter to improve aeration.",
+      "source": "State Agricultural University (SAU) Agronomy Guide",
+      "created_at": "2026-10-08T09:43:02.239Z"
+    },
+    {
+      "id": "rec-1791444616707-3",
+      "assessment_id": "soil-asm-1791444616707-683",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-10-08T07:30:16.707Z"
+    },
+    {
+      "id": "rec-1791444616707-2",
+      "assessment_id": "soil-asm-1791444616707-683",
+      "crop": "Paddy",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Paddy, split nitrogen application into 3 stages (basal, active tillering, and panicle initiation) rather than a single heavy application to avoid nitrogen loss and lodging. Use a leaf color chart (LCC) for real-time nitrogen need.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-08T07:30:16.707Z"
+    },
+    {
+      "id": "rec-1791444616707-1",
+      "assessment_id": "soil-asm-1791444616707-683",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Paddy. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-08T07:30:16.707Z"
+    },
+    {
+      "id": "rec-1791444616707-0",
+      "assessment_id": "soil-asm-1791444616707-683",
+      "crop": "Paddy",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Heavy clay soils can swell when wet and crack when dry. Avoid tilling or moving heavy machinery when wet to prevent severe subsoil compaction. Incorporate bulk organic matter to improve aeration.",
+      "source": "State Agricultural University (SAU) Agronomy Guide",
+      "created_at": "2026-10-08T07:30:16.707Z"
+    },
+    {
+      "id": "rec-1791427998569-3",
+      "assessment_id": "soil-asm-1791427998569-287",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-10-08T02:53:18.569Z"
+    },
+    {
+      "id": "rec-1791427998569-2",
+      "assessment_id": "soil-asm-1791427998569-287",
+      "crop": "Paddy",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Paddy, split nitrogen application into 3 stages (basal, active tillering, and panicle initiation) rather than a single heavy application to avoid nitrogen loss and lodging. Use a leaf color chart (LCC) for real-time nitrogen need.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-08T02:53:18.569Z"
+    },
+    {
+      "id": "rec-1791427998569-1",
+      "assessment_id": "soil-asm-1791427998569-287",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Paddy. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-10-08T02:53:18.569Z"
+    },
+    {
+      "id": "rec-1791427998569-0",
+      "assessment_id": "soil-asm-1791427998569-287",
+      "crop": "Paddy",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Heavy clay soils can swell when wet and crack when dry. Avoid tilling or moving heavy machinery when wet to prevent severe subsoil compaction. Incorporate bulk organic matter to improve aeration.",
+      "source": "State Agricultural University (SAU) Agronomy Guide",
+      "created_at": "2026-10-08T02:53:18.569Z"
+    },
+    {
+      "id": "rec-1790160909783-3",
+      "assessment_id": "soil-asm-1790160909783-462",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Input Quality Advisory",
+      "recommendation": "Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.",
+      "source": "Kisan Organic Safety Guidelines",
+      "created_at": "2026-09-23T10:55:09.783Z"
+    },
+    {
+      "id": "rec-1790160909783-2",
+      "assessment_id": "soil-asm-1790160909783-462",
+      "crop": "Paddy",
+      "recommendation_type": "Balanced Nutrient Practice",
+      "recommendation": "For Paddy, split nitrogen application into 3 stages (basal, active tillering, and panicle initiation) rather than a single heavy application to avoid nitrogen loss and lodging. Use a leaf color chart (LCC) for real-time nitrogen need.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-09-23T10:55:09.783Z"
+    },
+    {
+      "id": "rec-1790160909783-1",
+      "assessment_id": "soil-asm-1790160909783-462",
+      "crop": "Paddy",
+      "recommendation_type": "Organic Matter Management",
+      "recommendation": "Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing Paddy. This enhances microbial activity and buffers soil against drought.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-09-23T10:55:09.783Z"
+    },
+    {
+      "id": "rec-1790160909783-0",
+      "assessment_id": "soil-asm-1790160909783-462",
+      "crop": "Paddy",
+      "recommendation_type": "Soil Physical Management",
+      "recommendation": "Heavy clay soils can swell when wet and crack when dry. Avoid tilling or moving heavy machinery when wet to prevent severe subsoil compaction. Incorporate bulk organic matter to improve aeration.",
+      "source": "State Agricultural University (SAU) Agronomy Guide",
+      "created_at": "2026-09-23T10:55:09.783Z"
+    },
+    {
+      "id": "rec-101-1",
+      "assessment_id": "soil-asm-101",
+      "crop": "Cotton",
+      "recommendation_type": "General Soil Management",
+      "recommendation": "Black soils have high moisture-retention and swelling clay minerals. Maintain soil organic matter by incorporating 4-5 tonnes/acre of well-rotted farmyard manure before sowing.",
+      "source": "ICAR Cotton Research & Agronomy Best Practices",
+      "created_at": "2026-09-20T06:57:54.497Z"
+    },
+    {
+      "id": "rec-101-2",
+      "assessment_id": "soil-asm-101",
+      "crop": "Cotton",
+      "recommendation_type": "Nutrient Guidance",
+      "recommendation": "Follow balanced nutrient management. Avoid excessive nitrogen which causes vegetative lushness and attracts sucking pests. Consider a laboratory soil test before applying high chemical doses.",
+      "source": "General recommendation — soil test not available",
+      "created_at": "2026-09-20T06:57:54.497Z"
+    },
+    {
+      "id": "rec-101-3",
+      "assessment_id": "soil-asm-101",
+      "crop": "Cotton",
+      "recommendation_type": "Organic Input Safety",
+      "recommendation": "Use only quality-assured organic compost or vermicompost because unverified municipal waste compost can introduce unwanted impurities.",
+      "source": "Certified Kisan Advisory",
+      "created_at": "2026-09-20T06:57:54.497Z"
+    }
+  ],
+  "soil_contamination_thresholds": [
+    {
+      "id": "thresh-pb-1",
+      "parameter": "lead",
+      "symbol": "Pb",
+      "name": "Lead",
+      "unit": "mg/kg (ppm)",
+      "soil_type": "All soils",
+      "crop": "General agricultural crops",
+      "threshold": 100,
+      "reference": "Safe Limit ≤ 100 mg/kg in agricultural soils",
+      "source": "ICAR / Central Pollution Control Board (CPCB) & WHO Guidelines",
+      "last_updated": "2025-01-15"
+    },
+    {
+      "id": "thresh-cd-1",
+      "parameter": "cadmium",
+      "symbol": "Cd",
+      "name": "Cadmium",
+      "unit": "mg/kg (ppm)",
+      "soil_type": "All soils",
+      "crop": "General agricultural crops (esp. leafy vegetables & rice)",
+      "threshold": 3,
+      "reference": "Safe Limit ≤ 3.0 mg/kg (Critical phytotoxicity risk > 3 mg/kg)",
+      "source": "ICAR / Indian Council of Agricultural Research & FAO",
+      "last_updated": "2025-01-15"
+    },
+    {
+      "id": "thresh-hg-1",
+      "parameter": "mercury",
+      "symbol": "Hg",
+      "name": "Mercury",
+      "unit": "mg/kg (ppm)",
+      "soil_type": "All soils",
+      "crop": "General agricultural crops",
+      "threshold": 2,
+      "reference": "Safe Limit ≤ 2.0 mg/kg in cultivable soil",
+      "source": "WHO / European Environmental Agency Guidelines",
+      "last_updated": "2025-01-15"
+    },
+    {
+      "id": "thresh-cr-1",
+      "parameter": "chromium",
+      "symbol": "Cr",
+      "name": "Chromium",
+      "unit": "mg/kg (ppm)",
+      "soil_type": "All soils",
+      "crop": "General agricultural crops",
+      "threshold": 100,
+      "reference": "Safe Limit ≤ 100 mg/kg (Hexavalent Cr(VI) toxicity threshold ≤ 5 mg/kg)",
+      "source": "CPCB Industrial Soil Standards & ICAR Agronomy Soil Safety",
+      "last_updated": "2025-01-15"
+    }
+  ]
+}

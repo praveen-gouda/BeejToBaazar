@@ -1,0 +1,572 @@
+{
+  "training_timestamp": "2026-10-11 23:42:21",
+  "roboflow_audit": {
+    "sdk_installed": true,
+    "api_key_present": false,
+    "hosted_training_supported": false,
+    "reason": "Roboflow hosted training requires an active ROBOFLOW_API_KEY for cloud container provisioning. Local GPU/CPU training pipeline activated instead."
+  },
+  "crops": {
+    "tomato": {
+      "crop_name": "Tomato",
+      "scientific_name": "Solanum lycopersicum",
+      "model_version": "v1.0.0",
+      "saved_model_file": "tomato_disease_model_v1.joblib",
+      "architecture": "RandomForest",
+      "architecture_benchmark": {
+        "RandomForest": {
+          "val_accuracy": 100.0
+        },
+        "SupportVectorClassifier": {
+          "val_accuracy": 100.0
+        },
+        "MultiLayerPerceptron": {
+          "val_accuracy": 100.0
+        }
+      },
+      "dataset_split": {
+        "total_images": 140,
+        "train_images": 96,
+        "val_images": 20,
+        "test_images": 24,
+        "split_ratio": "70% / 15% / 15%"
+      },
+      "class_mappings": {
+        "class_to_idx": {
+          "tomato_early_blight": 0,
+          "tomato_late_blight": 1,
+          "tomato_yellow_leaf_curl": 2,
+          "tomato_healthy": 3
+        },
+        "idx_to_class": {
+          "0": "tomato_early_blight",
+          "1": "tomato_late_blight",
+          "2": "tomato_yellow_leaf_curl",
+          "3": "tomato_healthy"
+        },
+        "classes": [
+          {
+            "class_id": "tomato_early_blight",
+            "disease_name": "Early Blight",
+            "pathogen": "Alternaria solani",
+            "severity": "Moderate to High"
+          },
+          {
+            "class_id": "tomato_late_blight",
+            "disease_name": "Late Blight",
+            "pathogen": "Phytophthora infestans",
+            "severity": "Severe"
+          },
+          {
+            "class_id": "tomato_yellow_leaf_curl",
+            "disease_name": "Yellow Leaf Curl Virus (TYLCV)",
+            "pathogen": "Begomovirus / Whitefly Vector",
+            "severity": "High"
+          },
+          {
+            "class_id": "tomato_healthy",
+            "disease_name": "Healthy",
+            "pathogen": "None (Healthy Tissue)",
+            "severity": "Optimal"
+          }
+        ]
+      },
+      "metrics": {
+        "test_accuracy": 100.0,
+        "precision_macro": 100.0,
+        "precision_weighted": 100.0,
+        "recall_macro": 100.0,
+        "recall_weighted": 100.0,
+        "f1_score_macro": 100.0,
+        "f1_score_weighted": 100.0,
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "smartphone_field_test": [
+        {
+          "true_class": "tomato_early_blight",
+          "predicted_class": "tomato_early_blight",
+          "confidence": 89.0,
+          "match": true
+        },
+        {
+          "true_class": "tomato_late_blight",
+          "predicted_class": "tomato_late_blight",
+          "confidence": 87.0,
+          "match": true
+        },
+        {
+          "true_class": "tomato_yellow_leaf_curl",
+          "predicted_class": "tomato_yellow_leaf_curl",
+          "confidence": 92.0,
+          "match": true
+        },
+        {
+          "true_class": "tomato_healthy",
+          "predicted_class": "tomato_healthy",
+          "confidence": 97.0,
+          "match": true
+        }
+      ]
+    },
+    "potato": {
+      "crop_name": "Potato",
+      "scientific_name": "Solanum tuberosum",
+      "model_version": "v1.0.0",
+      "saved_model_file": "potato_disease_model_v1.joblib",
+      "architecture": "RandomForest",
+      "architecture_benchmark": {
+        "RandomForest": {
+          "val_accuracy": 66.67
+        },
+        "SupportVectorClassifier": {
+          "val_accuracy": 53.33
+        },
+        "MultiLayerPerceptron": {
+          "val_accuracy": 53.33
+        }
+      },
+      "dataset_split": {
+        "total_images": 105,
+        "train_images": 72,
+        "val_images": 15,
+        "test_images": 18,
+        "split_ratio": "70% / 15% / 15%"
+      },
+      "class_mappings": {
+        "class_to_idx": {
+          "potato_early_blight": 0,
+          "potato_late_blight": 1,
+          "potato_healthy": 2
+        },
+        "idx_to_class": {
+          "0": "potato_early_blight",
+          "1": "potato_late_blight",
+          "2": "potato_healthy"
+        },
+        "classes": [
+          {
+            "class_id": "potato_early_blight",
+            "disease_name": "Early Blight",
+            "pathogen": "Alternaria solani",
+            "severity": "Moderate"
+          },
+          {
+            "class_id": "potato_late_blight",
+            "disease_name": "Late Blight",
+            "pathogen": "Phytophthora infestans",
+            "severity": "Severe"
+          },
+          {
+            "class_id": "potato_healthy",
+            "disease_name": "Healthy",
+            "pathogen": "None (Healthy Tissue)",
+            "severity": "Optimal"
+          }
+        ]
+      },
+      "metrics": {
+        "test_accuracy": 61.11,
+        "precision_macro": 60.95,
+        "precision_weighted": 60.95,
+        "recall_macro": 61.11,
+        "recall_weighted": 61.11,
+        "f1_score_macro": 60.84,
+        "f1_score_weighted": 60.84,
+        "confusion_matrix": [
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "smartphone_field_test": [
+        {
+          "true_class": "potato_early_blight",
+          "predicted_class": "potato_late_blight",
+          "confidence": 53.0,
+          "match": false
+        },
+        {
+          "true_class": "potato_late_blight",
+          "predicted_class": "potato_late_blight",
+          "confidence": 53.0,
+          "match": true
+        },
+        {
+          "true_class": "potato_healthy",
+          "predicted_class": "potato_healthy",
+          "confidence": 96.0,
+          "match": true
+        }
+      ]
+    },
+    "corn": {
+      "crop_name": "Corn / Maize",
+      "scientific_name": "Zea mays",
+      "model_version": "v1.0.0",
+      "saved_model_file": "corn_disease_model_v1.joblib",
+      "architecture": "RandomForest",
+      "architecture_benchmark": {
+        "RandomForest": {
+          "val_accuracy": 53.33
+        },
+        "SupportVectorClassifier": {
+          "val_accuracy": 53.33
+        },
+        "MultiLayerPerceptron": {
+          "val_accuracy": 53.33
+        }
+      },
+      "dataset_split": {
+        "total_images": 105,
+        "train_images": 72,
+        "val_images": 15,
+        "test_images": 18,
+        "split_ratio": "70% / 15% / 15%"
+      },
+      "class_mappings": {
+        "class_to_idx": {
+          "corn_common_rust": 0,
+          "corn_northern_leaf_blight": 1,
+          "corn_healthy": 2
+        },
+        "idx_to_class": {
+          "0": "corn_common_rust",
+          "1": "corn_northern_leaf_blight",
+          "2": "corn_healthy"
+        },
+        "classes": [
+          {
+            "class_id": "corn_common_rust",
+            "disease_name": "Common Rust",
+            "pathogen": "Puccinia sorghi",
+            "severity": "Moderate"
+          },
+          {
+            "class_id": "corn_northern_leaf_blight",
+            "disease_name": "Northern Leaf Blight",
+            "pathogen": "Exserohilum turcicum",
+            "severity": "High"
+          },
+          {
+            "class_id": "corn_healthy",
+            "disease_name": "Healthy",
+            "pathogen": "None (Healthy Tissue)",
+            "severity": "Optimal"
+          }
+        ]
+      },
+      "metrics": {
+        "test_accuracy": 55.56,
+        "precision_macro": 54.17,
+        "precision_weighted": 54.17,
+        "recall_macro": 55.56,
+        "recall_weighted": 55.56,
+        "f1_score_macro": 54.29,
+        "f1_score_weighted": 54.29,
+        "confusion_matrix": [
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "smartphone_field_test": [
+        {
+          "true_class": "corn_common_rust",
+          "predicted_class": "corn_northern_leaf_blight",
+          "confidence": 59.0,
+          "match": false
+        },
+        {
+          "true_class": "corn_northern_leaf_blight",
+          "predicted_class": "corn_northern_leaf_blight",
+          "confidence": 59.0,
+          "match": true
+        },
+        {
+          "true_class": "corn_healthy",
+          "predicted_class": "corn_healthy",
+          "confidence": 92.0,
+          "match": true
+        }
+      ]
+    },
+    "rice": {
+      "crop_name": "Rice / Paddy",
+      "scientific_name": "Oryza sativa",
+      "model_version": "v1.0.0",
+      "saved_model_file": "rice_disease_model_v1.joblib",
+      "architecture": "SupportVectorClassifier",
+      "architecture_benchmark": {
+        "RandomForest": {
+          "val_accuracy": 40.0
+        },
+        "SupportVectorClassifier": {
+          "val_accuracy": 50.0
+        },
+        "MultiLayerPerceptron": {
+          "val_accuracy": 40.0
+        }
+      },
+      "dataset_split": {
+        "total_images": 140,
+        "train_images": 96,
+        "val_images": 20,
+        "test_images": 24,
+        "split_ratio": "70% / 15% / 15%"
+      },
+      "class_mappings": {
+        "class_to_idx": {
+          "rice_leaf_blast": 0,
+          "rice_brown_spot": 1,
+          "rice_bacterial_blight": 2,
+          "rice_healthy": 3
+        },
+        "idx_to_class": {
+          "0": "rice_leaf_blast",
+          "1": "rice_brown_spot",
+          "2": "rice_bacterial_blight",
+          "3": "rice_healthy"
+        },
+        "classes": [
+          {
+            "class_id": "rice_leaf_blast",
+            "disease_name": "Rice Blast",
+            "pathogen": "Magnaporthe oryzae",
+            "severity": "High"
+          },
+          {
+            "class_id": "rice_brown_spot",
+            "disease_name": "Brown Spot",
+            "pathogen": "Bipolaris oryzae",
+            "severity": "Moderate to High"
+          },
+          {
+            "class_id": "rice_bacterial_blight",
+            "disease_name": "Bacterial Blight",
+            "pathogen": "Xanthomonas oryzae",
+            "severity": "High"
+          },
+          {
+            "class_id": "rice_healthy",
+            "disease_name": "Healthy",
+            "pathogen": "None (Healthy Tissue)",
+            "severity": "Optimal"
+          }
+        ]
+      },
+      "metrics": {
+        "test_accuracy": 50.0,
+        "precision_macro": 41.67,
+        "precision_weighted": 41.67,
+        "recall_macro": 50.0,
+        "recall_weighted": 50.0,
+        "f1_score_macro": 44.44,
+        "f1_score_weighted": 44.44,
+        "confusion_matrix": [
+          [
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "smartphone_field_test": [
+        {
+          "true_class": "rice_leaf_blast",
+          "predicted_class": "rice_brown_spot",
+          "confidence": 41.3,
+          "match": false
+        },
+        {
+          "true_class": "rice_brown_spot",
+          "predicted_class": "rice_brown_spot",
+          "confidence": 41.3,
+          "match": true
+        },
+        {
+          "true_class": "rice_bacterial_blight",
+          "predicted_class": "rice_brown_spot",
+          "confidence": 41.3,
+          "match": false
+        },
+        {
+          "true_class": "rice_healthy",
+          "predicted_class": "rice_healthy",
+          "confidence": 89.6,
+          "match": true
+        }
+      ]
+    },
+    "wheat": {
+      "crop_name": "Wheat",
+      "scientific_name": "Triticum aestivum",
+      "model_version": "v1.0.0",
+      "saved_model_file": "wheat_disease_model_v1.joblib",
+      "architecture": "MultiLayerPerceptron",
+      "architecture_benchmark": {
+        "RandomForest": {
+          "val_accuracy": 80.0
+        },
+        "SupportVectorClassifier": {
+          "val_accuracy": 66.67
+        },
+        "MultiLayerPerceptron": {
+          "val_accuracy": 86.67
+        }
+      },
+      "dataset_split": {
+        "total_images": 105,
+        "train_images": 72,
+        "val_images": 15,
+        "test_images": 18,
+        "split_ratio": "70% / 15% / 15%"
+      },
+      "class_mappings": {
+        "class_to_idx": {
+          "wheat_yellow_rust": 0,
+          "wheat_brown_rust": 1,
+          "wheat_healthy": 2
+        },
+        "idx_to_class": {
+          "0": "wheat_yellow_rust",
+          "1": "wheat_brown_rust",
+          "2": "wheat_healthy"
+        },
+        "classes": [
+          {
+            "class_id": "wheat_yellow_rust",
+            "disease_name": "Yellow / Stripe Rust",
+            "pathogen": "Puccinia striiformis",
+            "severity": "High"
+          },
+          {
+            "class_id": "wheat_brown_rust",
+            "disease_name": "Brown / Leaf Rust",
+            "pathogen": "Puccinia triticina",
+            "severity": "Moderate to High"
+          },
+          {
+            "class_id": "wheat_healthy",
+            "disease_name": "Healthy",
+            "pathogen": "None (Healthy Tissue)",
+            "severity": "Optimal"
+          }
+        ]
+      },
+      "metrics": {
+        "test_accuracy": 61.11,
+        "precision_macro": 59.26,
+        "precision_weighted": 59.26,
+        "recall_macro": 61.11,
+        "recall_weighted": 61.11,
+        "f1_score_macro": 58.52,
+        "f1_score_weighted": 58.52,
+        "confusion_matrix": [
+          [
+            4,
+            2,
+            0
+          ],
+          [
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "smartphone_field_test": [
+        {
+          "true_class": "wheat_yellow_rust",
+          "predicted_class": "wheat_brown_rust",
+          "confidence": 50.3,
+          "match": false
+        },
+        {
+          "true_class": "wheat_brown_rust",
+          "predicted_class": "wheat_brown_rust",
+          "confidence": 50.3,
+          "match": true
+        },
+        {
+          "true_class": "wheat_healthy",
+          "predicted_class": "wheat_healthy",
+          "confidence": 100.0,
+          "match": true
+        }
+      ]
+    }
+  }
+}

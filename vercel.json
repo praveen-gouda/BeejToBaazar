@@ -1,26 +1,13 @@
 {
-  "framework": "vite",
-  "installCommand": "npm install",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "version": 2,
+  "framework": null,
+  "installCommand": "npm install && npm --prefix frontend install && npm --prefix backend install",
+  "buildCommand": "npm --prefix frontend run build",
+  "outputDirectory": "frontend/dist",
   "rewrites": [
-    { "source": "/home", "destination": "/" },
-    { "source": "/scanner", "destination": "/" },
-    { "source": "/soil-health", "destination": "/" },
-    { "source": "/soil-health/risk", "destination": "/" },
-    { "source": "/soil-health/history", "destination": "/" },
-    { "source": "/soil-health/ai-assessment", "destination": "/" },
-    { "source": "/soil-health/soil-report", "destination": "/" },
-    { "source": "/mandi", "destination": "/" },
-    { "source": "/marketplace", "destination": "/" },
-    { "source": "/weather", "destination": "/" },
-    { "source": "/knowledge", "destination": "/" },
-    { "source": "/videos", "destination": "/" },
-    { "source": "/products", "destination": "/" },
-    { "source": "/profile", "destination": "/" },
-    { "source": "/auth", "destination": "/" },
-    { "source": "/privacy-policy", "destination": "/" },
-    { "source": "/terms-of-service", "destination": "/" },
-    { "source": "/ai-safety-policy", "destination": "/" }
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/api", "destination": "/api" },
+    { "source": "/images/(.*)", "destination": "/images/$1" },
+    { "source": "/((?!api(?:/|$)|images/).*)", "destination": "/" }
   ]
 }
