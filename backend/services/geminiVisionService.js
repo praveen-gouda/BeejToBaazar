@@ -1,7 +1,15 @@
 import { randomUUID } from 'node:crypto';
 
-const DEFAULT_VISION_MODEL = 'gemini-3.5-flash-lite';
-const SUPPORTED_IMAGE_MODELS = new Set([DEFAULT_VISION_MODEL]);
+const DEFAULT_VISION_MODEL = 'gemini-2.5-flash-lite';
+const FALLBACK_VISION_MODELS = [
+  'gemini-2.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.8-flash',
+  'gemini-flash-latest'
+];
+const SUPPORTED_IMAGE_MODELS = new Set([DEFAULT_VISION_MODEL, ...FALLBACK_VISION_MODELS]);
 const REQUEST_TIMEOUT_MS = 50_000;
 
 const plantAnalysisSchema = {
@@ -88,10 +96,12 @@ function getApiKey() {
 
 function getCandidateModels() {
   const configuredModel = process.env.GEMINI_MODEL?.trim();
-  return [
-    ...(SUPPORTED_IMAGE_MODELS.has(configuredModel) ? [configuredModel] : []),
+  const models = [
+    ...(configuredModel && SUPPORTED_IMAGE_MODELS.has(configuredModel) ? [configuredModel] : []),
     DEFAULT_VISION_MODEL,
-  ].filter((model, index, models) => models.indexOf(model) === index);
+    ...FALLBACK_VISION_MODELS
+  ];
+  return Array.from(new Set(models));
 }
 
 export function getVisionModelName() {
@@ -206,14 +216,6 @@ async function requestPlantAnalysis({ image, filename, scanId, context = {} }) {
 
       const { response, status } = await executeGeminiRequest(model, apiKey, image, prompt, requestId);
 
-      if (status === 429) {
-        throw createVisionError(
-          429,
-          'VISION_AI_RATE_LIMITED',
-          'The plant image analysis service is busy. Please wait a moment and try again.',
-        );
-      }
-
       if (status === 401 || status === 403) {
         throw createVisionError(
           503,
@@ -222,20 +224,17 @@ async function requestPlantAnalysis({ image, filename, scanId, context = {} }) {
         );
       }
 
-      // If model not found (404), try next model in candidate list
-      if (status === 404) {
-        console.warn(`[AI Doctor ${requestId}] Model ${model} not available on this endpoint/key (404). Trying next model...`);
-        lastError = createVisionError(502, 'VISION_AI_MODEL_NOT_FOUND', `Gemini model ${model} not found.`);
+      // If model not found (404), rate limited (429), overloaded (503), or server error, try next candidate model
+      if (status === 404 || status === 429 || status === 503 || status === 500 || status === 502) {
+        console.warn(`[AI Doctor ${requestId}] Model ${model} returned HTTP ${status}. Trying next candidate model...`);
+        lastError = createVisionError(502, 'VISION_AI_SERVICE_BUSY', `Gemini model ${model} unavailable (HTTP ${status}).`);
         continue;
       }
 
       if (!response.ok) {
-        console.error(`[AI Doctor ${requestId}] Gemini returned HTTP ${response.status} for model ${model}.`);
-        throw createVisionError(
-          502,
-          'VISION_AI_SERVICE_ERROR',
-          'The plant image analysis service could not process this image. Please try again later.',
-        );
+        console.error(`[AI Doctor ${requestId}] Gemini returned HTTP ${response.status} for model ${model}. Trying next model...`);
+        lastError = createVisionError(502, 'VISION_AI_SERVICE_ERROR', `Gemini returned HTTP ${response.status} for model ${model}.`);
+        continue;
       }
 
       let responseBody;
@@ -287,9 +286,10 @@ async function requestPlantAnalysis({ image, filename, scanId, context = {} }) {
       parsed._usedModel = model;
       return parsed;
     } catch (err) {
-      if (err.statusCode && err.status !== 'VISION_AI_MODEL_NOT_FOUND') {
+      if (err.status === 'VISION_AI_CREDENTIALS_INVALID') {
         throw err;
       }
+      console.warn(`[AI Doctor ${requestId}] Candidate model ${model} failed: ${err.message}. Trying next model...`);
       lastError = err;
     }
   }
