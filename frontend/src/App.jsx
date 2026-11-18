@@ -25,9 +25,19 @@ import AdminPage from './pages/AdminPage';
 import SoilHealthPage from './pages/SoilHealthPage';
 import DrainagePage from './pages/DrainagePage';
 import LandSoilPage from './pages/LandSoilPage';
+import { useCapacitorNativeApp } from './utils/capacitorApp';
 
 export default function App() {
-  const { activeTab, isCartOpen, openCart, closeCart } = useAuth();
+  const { activeTab, setActiveTab, isCartOpen, openCart, closeCart, showToast } = useAuth();
+
+  // Native Android Capacitor navigation and status bar handling
+  useCapacitorNativeApp({
+    activeTab,
+    setActiveTab,
+    isCartOpen,
+    closeCart,
+    showToast,
+  });
 
   const renderActivePage = () => {
     switch (activeTab) {

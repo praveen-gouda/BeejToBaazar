@@ -1,4 +1,12 @@
-const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '/api').trim();
+const isNativePlatform = typeof window !== 'undefined' && Boolean(
+  window.Capacitor?.isNativePlatform?.() ||
+  window.location?.protocol === 'capacitor:' ||
+  (window.location?.hostname === 'localhost' && window.location?.port !== '5173')
+);
+
+export const PRODUCTION_API_URL = 'https://beejtobaazar-five.vercel.app/api';
+
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || (isNativePlatform ? PRODUCTION_API_URL : '/api')).trim();
 let API_BASE = rawApiBase.replace(/\/+$/, '');
 if (!API_BASE.endsWith('/api')) {
   API_BASE = API_BASE ? `${API_BASE}/api` : '/api';
@@ -40,7 +48,9 @@ async function createDiagnosisFormData(imageFile, imageSource) {
     formData.append('image', blob, filename);
   } else if (typeof imageSource === 'string') {
     const url = new URL(imageSource, window.location.href);
-    if (url.origin !== window.location.origin) {
+    const isAllowedOrigin = url.origin === window.location.origin ||
+      url.origin === 'https://beejtobaazar-five.vercel.app';
+    if (!isAllowedOrigin) {
       throw new TypeError('The selected sample image must be hosted by this site.');
     }
 

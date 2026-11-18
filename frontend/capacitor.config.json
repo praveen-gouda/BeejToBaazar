@@ -1,0 +1,20 @@
+{
+  "appId": "com.beejtobaazar.app",
+  "appName": "BeejToBaazar",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#15803d"
+    }
+  }
+}

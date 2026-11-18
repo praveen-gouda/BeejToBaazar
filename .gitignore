@@ -14,3 +14,20 @@ frontend/dist/
 # Python-generated files.
 __pycache__/
 *.py[cod]
+
+# Android Gradle, build outputs, and local properties
+.gradle/
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/capacitor-cordova-android-plugins/build/
+**/android/local.properties
+**/android/.idea/
+**/android/*.iml
+**/android/app/*.iml
+**/android/capacitor-cordova-android-plugins/*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
+
