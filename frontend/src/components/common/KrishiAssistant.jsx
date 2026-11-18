@@ -18,8 +18,9 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { askKrishiAssistant } from '../../api/client';
 
-export default function KrishiAssistant() {
-  const { language, user, activeTab } = useAuth();
+export default function KrishiAssistant({ isCartOpen: propCartOpen } = {}) {
+  const { language, user, activeTab, isCartOpen: authCartOpen } = useAuth();
+  const cartActive = Boolean(propCartOpen ?? authCartOpen);
   
   const [isOpen, setIsOpen] = useState(false);
   const [assistantLang, setAssistantLang] = useState(language || 'en'); // 'kn', 'hi', 'en'
@@ -31,6 +32,13 @@ export default function KrishiAssistant() {
   
   const messagesEndRef = useRef(null);
   const recognitionRef = useRef(null);
+
+  // Auto-minimize assistant when cart drawer opens to eliminate any overlap
+  useEffect(() => {
+    if (cartActive && isOpen) {
+      setIsOpen(false);
+    }
+  }, [cartActive]);
 
   // Sync with app language initially
   useEffect(() => {
@@ -238,11 +246,11 @@ export default function KrishiAssistant() {
 
   return (
     <>
-      {/* Floating Action Trigger Button (Bottom Right) */}
-      {!isOpen && (
+      {/* Floating Action Trigger Button (Bottom Right) - hidden when cart drawer is active */}
+      {!isOpen && !cartActive && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 xl:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-agri-700 via-agri-600 to-emerald-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white/60 select-none group"
+          className="fixed bottom-20 xl:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-agri-700 via-agri-600 to-emerald-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white/60 select-none group"
           aria-label="Open AI Krishi Assistant"
         >
           <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:rotate-12 transition-transform">
@@ -255,9 +263,9 @@ export default function KrishiAssistant() {
         </button>
       )}
 
-      {/* Main Chat Drawer / Window */}
-      {isOpen && (
-        <div className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 w-full sm:w-[420px] max-w-full h-[100dvh] sm:h-[620px] bg-white sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fadeIn font-sans">
+      {/* Main Chat Drawer / Window - auto-dismissed if cart opens */}
+      {isOpen && !cartActive && (
+        <div className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-40 w-full sm:w-[420px] max-w-full h-[100dvh] sm:h-[620px] bg-white sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fadeIn font-sans">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-agri-800 via-agri-700 to-emerald-700 text-white p-4 shrink-0 flex items-center justify-between">

@@ -27,8 +27,7 @@ import DrainagePage from './pages/DrainagePage';
 import LandSoilPage from './pages/LandSoilPage';
 
 export default function App() {
-  const { activeTab } = useAuth();
-  const [cartOpen, setCartOpen] = useState(false);
+  const { activeTab, isCartOpen, openCart, closeCart } = useAuth();
 
   const renderActivePage = () => {
     switch (activeTab) {
@@ -83,10 +82,10 @@ export default function App() {
       <VideoModal />
 
       {/* Kisan Agri-Cart Drawer */}
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer isOpen={isCartOpen} onClose={closeCart} />
 
       {/* Top Navigation Header */}
-      <Navbar onOpenCart={() => setCartOpen(true)} />
+      <Navbar onOpenCart={openCart} />
 
       {/* Main Page Body */}
       <main className="flex-1">
@@ -97,7 +96,7 @@ export default function App() {
       <MobileNav />
 
       {/* Multilingual AI Krishi Assistant */}
-      <KrishiAssistant />
+      <KrishiAssistant isCartOpen={isCartOpen} />
 
       {/* Main Footer */}
       <Footer />

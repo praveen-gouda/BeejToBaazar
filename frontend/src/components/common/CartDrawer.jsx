@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { placeOrder } from '../../api/client';
 
 export default function CartDrawer({ isOpen, onClose }) {
-  const { cart, removeFromCart, clearCart, cartTotal, user, showToast } = useAuth();
+  const { cart, removeFromCart, updateQuantity, clearCart, cartTotal, user, showToast } = useAuth();
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState(user?.location || 'Village Post, District Mandi Center');
   const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery (Kisan COD)');
@@ -40,7 +40,7 @@ export default function CartDrawer({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[60] overflow-hidden bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
           {/* Header */}
@@ -211,14 +211,39 @@ export default function CartDrawer({ isOpen, onClose }) {
                     <p className="text-[11px] text-slate-500 truncate">
                       {item.activeIngredient || item.packSize}
                     </p>
-                    <div className="flex items-center justify-between mt-1">
-                      <span className="text-xs font-bold text-agri-700">
-                        ₹{item.price} <span className="text-[10px] text-slate-400 font-normal">x {item.quantity}</span>
-                      </span>
+                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/60">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center border border-slate-300 rounded-lg bg-white overflow-hidden shadow-xs">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.id, -1)}
+                            className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-bold text-xs transition"
+                            aria-label={`Decrease quantity of ${item.name}`}
+                          >
+                            -
+                          </button>
+                          <span className="w-6 text-center text-xs font-bold text-slate-800">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.id, 1)}
+                            className="w-6 h-6 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-bold text-xs transition"
+                            aria-label={`Increase quantity of ${item.name}`}
+                          >
+                            +
+                          </button>
+                        </div>
+                        <span className="text-xs font-bold text-agri-700">
+                          ₹{Number(item.price || 0) * Number(item.quantity || 1)}
+                        </span>
+                      </div>
                       <button
+                        type="button"
                         onClick={() => removeFromCart(item.id)}
-                        className="text-slate-400 hover:text-red-500 transition p-1"
-                        title="Remove"
+                        className="text-slate-400 hover:text-red-500 transition p-1.5 rounded-lg hover:bg-red-50"
+                        title="Remove item"
+                        aria-label={`Remove ${item.name} from cart`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
