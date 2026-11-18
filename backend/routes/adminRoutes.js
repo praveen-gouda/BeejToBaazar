@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 import { fileURLToPath } from 'url';
 import {
   findAdminByEmail,
@@ -30,14 +31,50 @@ const __dirname = path.dirname(__filename);
 
 const JWT_SECRET = process.env.JWT_SECRET || 'beejtobaazar_secure_jwt_secret_key_2026_agro';
 
-// Multer storage for admin image uploads
-const uploadDir = path.resolve(__dirname, '../public/images/uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+// Resolve writable upload directory lazily without executing filesystem writes at module load time
+function getUploadDir() {
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    const tmpUploadDir = path.join(os.tmpdir(), 'beejtobaazar', 'uploads');
+    try {
+      if (!fs.existsSync(tmpUploadDir)) {
+        fs.mkdirSync(tmpUploadDir, { recursive: true });
+      }
+      return tmpUploadDir;
+    } catch (err) {
+      console.warn('[AdminUpload] Failed to create tmp upload dir:', err.message);
+      return os.tmpdir();
+    }
+  }
+
+  // Local development / persistent server environment
+  const localDir = path.resolve(__dirname, '../public/images/uploads');
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    return localDir;
+  } catch (err) {
+    const tmpUploadDir = path.join(os.tmpdir(), 'beejtobaazar', 'uploads');
+    try {
+      if (!fs.existsSync(tmpUploadDir)) {
+        fs.mkdirSync(tmpUploadDir, { recursive: true });
+      }
+      return tmpUploadDir;
+    } catch {
+      return os.tmpdir();
+    }
+  }
 }
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
+  destination: (req, file, cb) => {
+    try {
+      const dir = getUploadDir();
+      cb(null, dir);
+    } catch (err) {
+      cb(err);
+    }
+  },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const safeName = `admin-upload-${Date.now()}-${Math.floor(Math.random() * 1000)}${ext}`;

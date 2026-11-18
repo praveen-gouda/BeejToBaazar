@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
 import { knowledgeArticles, videoTutorials, products, registeredUsers } from './data.js';
@@ -112,7 +113,13 @@ function saveStore() {
   try {
     fs.writeFileSync(STORE_PATH, JSON.stringify(storeData, null, 2), 'utf-8');
   } catch (err) {
-    console.error('Error saving content store:', err.message);
+    try {
+      const tmpPath = path.join(os.tmpdir(), 'contentStore.json');
+      fs.writeFileSync(tmpPath, JSON.stringify(storeData, null, 2), 'utf-8');
+    } catch {
+      // In-memory store continues functioning for session duration
+    }
+    console.warn('[ContentStore] Local file is read-only. Data retained in memory/tmp:', err.message);
   }
 }
 

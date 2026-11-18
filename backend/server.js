@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
+import os from 'os';
 import { fileURLToPath } from 'url';
 import authRoutes from './routes/authRoutes.js';
 import cropsRoutes from './routes/cropsRoutes.js';
@@ -65,6 +66,9 @@ app.use(cors({
 
 app.use(express.json({ limit: JSON_BODY_LIMIT_BYTES }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+// Serve dynamic uploads (supporting /tmp in serverless environments) and static images
+const tmpUploadsDir = path.join(os.tmpdir(), 'beejtobaazar', 'uploads');
+app.use('/images/uploads', express.static(tmpUploadsDir));
 app.use('/images', express.static(path.join(__dirname, 'public/images')));
 
 // Request logger

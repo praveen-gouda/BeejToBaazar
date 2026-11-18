@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -166,7 +167,13 @@ class SoilHealthDatabase {
     try {
       fs.writeFileSync(DATA_FILE, JSON.stringify(this.data, null, 2), 'utf-8');
     } catch (e) {
-      console.error('[SoilHealthDB] Failed to persist data:', e.message);
+      try {
+        const tmpFile = path.join(os.tmpdir(), 'soilHealthStore.json');
+        fs.writeFileSync(tmpFile, JSON.stringify(this.data, null, 2), 'utf-8');
+      } catch {
+        // Safe in-memory retention
+      }
+      console.warn('[SoilHealthDB] Local file is read-only. Data persisted in memory/tmp:', e.message);
     }
   }
 
