@@ -13,8 +13,6 @@ import knowledgeRoutes from './routes/knowledgeRoutes.js';
 import videoRoutes from './routes/videoRoutes.js';
 import soilHealthRoutes from './routes/soilHealthRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
-import { getMaxImageBytes } from './services/plantImageService.js';
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -24,9 +22,16 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Calculate body limit directly from environment variables without loading sharp
+const configuredImageLimit = Number(process.env.AI_MAX_IMAGE_BYTES);
+const maxImageBytes = Number.isSafeInteger(configuredImageLimit) && configuredImageLimit > 0
+  ? configuredImageLimit
+  : 10 * 1024 * 1024;
+
 const JSON_BODY_LIMIT_BYTES = Math.max(
   25 * 1024 * 1024,
-  Math.ceil(getMaxImageBytes() / 3) * 4 + 64 * 1024,
+  Math.ceil(maxImageBytes / 3) * 4 + 64 * 1024,
 );
 
 // Production & local CORS origin management
@@ -42,7 +47,7 @@ app.use(cors({
   origin: (origin, callback) => {
     // Allow non-browser requests (e.g. mobile apps, curl, server-to-server)
     if (!origin) return callback(null, true);
-    
+
     const isAllowed = allowedOrigins.includes(origin) ||
       /^https:\/\/beejtobaazar.*\.vercel\.app$/.test(origin) ||
       /^http:\/\/localhost:\d+$/.test(origin);
@@ -118,10 +123,24 @@ const apiInfoHandler = (req, res) => {
   });
 };
 
-app.get('/', apiInfoHandler);
+// Serve frontend static build if available (for full-stack hosting e.g. Embarko/Render)
+const frontendDistPath = path.join(__dirname, '../frontend/dist');
+app.use(express.static(frontendDistPath));
+
 app.get('/api', apiInfoHandler);
 
-// 404 handler
+// SPA fallback for frontend routes
+app.get('*', (req, res, next) => {
+  if (req.url.startsWith('/api') || req.url.startsWith('/images')) {
+    return next();
+  }
+  const indexPath = path.join(frontendDistPath, 'index.html');
+  res.sendFile(indexPath, (err) => {
+    if (err) next();
+  });
+});
+
+// 404 handler for unmatched routes
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found.` });
 });
@@ -153,7 +172,7 @@ export default app;
 
 // Only start the server listener if run directly (e.g. node server.js in local development)
 const isDirectExecution = process.argv[1] && (
-  process.argv[1].endsWith('server.js') || 
+  process.argv[1].endsWith('server.js') ||
   process.argv[1].endsWith('server')
 ) && !process.env.VERCEL;
 

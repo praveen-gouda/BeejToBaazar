@@ -4,10 +4,10 @@
   "type": "module",
   "description": "BeejToBaazar AI Crop Disease Scanner",
   "scripts": {
-    "start": "start.bat",
+    "start": "node backend/server.js",
     "dev:backend": "cd backend && node server.js",
     "dev:frontend": "cd frontend && npm run dev",
-    "build": "npm --prefix frontend run build"
+    "build": "npm --prefix frontend install && npm --prefix frontend run build"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
