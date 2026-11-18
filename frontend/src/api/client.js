@@ -448,3 +448,18 @@ export async function adminDeleteFertilizer(token, id) {
   if (!res.success) throw new Error(res.message || 'Failed to delete fertilizer');
   return res;
 }
+
+// ==========================================
+// WEBSITE RATINGS & FEEDBACK API
+// ==========================================
+
+export async function getRatingSummary() {
+  return fetchApi('/ratings');
+}
+
+export async function submitRating(payload) {
+  return fetchApi('/ratings', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+}

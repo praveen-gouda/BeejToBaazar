@@ -21,10 +21,21 @@ import {
   Droplets,
   BadgeCheck,
   TrendingDown,
-  Globe
+  Globe,
+  Star,
+  MessageSquare,
+  Send,
+  AlertCircle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getMandiPrices, getWeatherAdvisory, getProducts, getVideoTutorials } from '../api/client';
+import { 
+  getMandiPrices, 
+  getWeatherAdvisory, 
+  getProducts, 
+  getVideoTutorials,
+  getRatingSummary,
+  submitRating 
+} from '../api/client';
 
 export default function LandingPage() {
   const { setActiveTab, t, setActiveVideo, setActiveProduct, addToCart } = useAuth();
@@ -34,20 +45,39 @@ export default function LandingPage() {
   const [featuredVideos, setFeaturedVideos] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Rating and feedback state
+  const [ratingSummary, setRatingSummary] = useState({
+    averageRating: 0,
+    totalRatings: 0,
+    distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+    percentages: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
+  });
+  const [recentReviews, setRecentReviews] = useState([]);
+  const [selectedStars, setSelectedStars] = useState(0);
+  const [hoveredStars, setHoveredStars] = useState(0);
+  const [feedbackText, setFeedbackText] = useState('');
+  const [submittingRating, setSubmittingRating] = useState(false);
+  const [ratingStatus, setRatingStatus] = useState(null);
+
   useEffect(() => {
     async function loadLandingData() {
       try {
-        const [mandiRes, weatherRes, prodRes, videoRes] = await Promise.all([
-          getMandiPrices({ limit: 6 }),
-          getWeatherAdvisory(),
-          getProducts(),
-          getVideoTutorials()
+        const [mandiRes, weatherRes, prodRes, videoRes, ratingRes] = await Promise.all([
+          getMandiPrices({ limit: 6 }).catch(() => ({ success: false })),
+          getWeatherAdvisory().catch(() => ({ success: false })),
+          getProducts().catch(() => ({ success: false })),
+          getVideoTutorials().catch(() => ({ success: false })),
+          getRatingSummary().catch(() => ({ success: false }))
         ]);
 
-        if (mandiRes.success) setTopMandis(mandiRes.mandis.slice(0, 6));
-        if (weatherRes.success) setWeatherPreview(weatherRes.weather);
-        if (prodRes.success) setFeaturedProducts(prodRes.products.slice(0, 4));
-        if (videoRes.success) setFeaturedVideos(videoRes.videos.slice(0, 3));
+        if (mandiRes?.success) setTopMandis(mandiRes.mandis.slice(0, 6));
+        if (weatherRes?.success) setWeatherPreview(weatherRes.weather);
+        if (prodRes?.success) setFeaturedProducts(prodRes.products.slice(0, 4));
+        if (videoRes?.success) setFeaturedVideos(videoRes.videos.slice(0, 3));
+        if (ratingRes?.success && ratingRes.summary) {
+          setRatingSummary(ratingRes.summary);
+          setRecentReviews(ratingRes.recentFeedback || []);
+        }
       } catch (err) {
         console.error('Error loading landing page data:', err);
       } finally {
@@ -57,6 +87,51 @@ export default function LandingPage() {
 
     loadLandingData();
   }, []);
+
+  const handleRatingSubmit = async (e) => {
+    e.preventDefault();
+    if (!selectedStars || selectedStars < 1 || selectedStars > 5) {
+      setRatingStatus({ type: 'error', message: 'Please select a rating between 1 and 5 stars.' });
+      return;
+    }
+
+    setSubmittingRating(true);
+    setRatingStatus(null);
+
+    try {
+      const res = await submitRating({
+        stars: selectedStars,
+        feedback: feedbackText
+      });
+
+      if (res.success) {
+        setRatingStatus({
+          type: 'success',
+          message: res.message || 'Thank you for your rating!'
+        });
+        if (res.summary) {
+          setRatingSummary(res.summary);
+        }
+        if (res.recentFeedback) {
+          setRecentReviews(res.recentFeedback);
+        }
+        setSelectedStars(0);
+        setFeedbackText('');
+      } else {
+        setRatingStatus({
+          type: 'error',
+          message: res.message || 'Failed to submit rating.'
+        });
+      }
+    } catch (err) {
+      setRatingStatus({
+        type: 'error',
+        message: err.message || 'Failed to submit rating. Please try again.'
+      });
+    } finally {
+      setSubmittingRating(false);
+    }
+  };
 
   return (
     <div className="space-y-12 md:space-y-20 pb-16">
@@ -714,6 +789,291 @@ export default function LandingPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. RATE BEEJTOBAAZAR — COMMUNITY FEEDBACK & LIVE RATINGS */}
+      <section className="mx-4 sm:mx-6 lg:mx-8 px-5 sm:px-8 lg:px-12 py-12 md:py-16 rounded-3xl bg-white border border-slate-200/80 shadow-sm relative overflow-hidden">
+        {/* Subtle decorative background gradient */}
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-agri-100/50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto space-y-10 relative z-10">
+          {/* Header */}
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-agri-100/90 text-agri-900 border border-agri-300/80 text-xs font-bold shadow-sm">
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+              <span>Farmer Feedback & Trust</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-display text-slate-900 tracking-tight">
+              Rate BeejToBaazar
+            </h2>
+            <p className="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+              Help us improve digital agriculture in India. Share your experience with our AI Crop Doctor, live Mandi rates, and direct marketplace.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Interactive Rating Form */}
+            <div className="lg:col-span-6 bg-slate-50/80 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+              <div className="space-y-1">
+                <h3 className="text-lg font-bold text-slate-900 font-display flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-agri-600" />
+                  <span>Leave Your Rating</span>
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Select a star rating and leave optional feedback to help us serve Indian farmers better.
+                </p>
+              </div>
+
+              {/* Status notifications */}
+              {ratingStatus && (
+                <div
+                  className={`p-4 rounded-xl text-xs sm:text-sm font-medium flex items-start gap-3 transition-all ${
+                    ratingStatus.type === 'success'
+                      ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+                      : 'bg-rose-50 text-rose-900 border border-rose-200'
+                  }`}
+                >
+                  {ratingStatus.type === 'success' ? (
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                  )}
+                  <p className="flex-1 leading-relaxed">{ratingStatus.message}</p>
+                </div>
+              )}
+
+              <form onSubmit={handleRatingSubmit} className="space-y-5">
+                {/* 5-Star interactive selector */}
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Your Rating <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    {[1, 2, 3, 4, 5].map((star) => {
+                      const isFilled = star <= (hoveredStars || selectedStars);
+                      return (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setSelectedStars(star)}
+                          onMouseEnter={() => setHoveredStars(star)}
+                          onMouseLeave={() => setHoveredStars(0)}
+                          className="p-1 rounded-lg hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all cursor-pointer"
+                          aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                        >
+                          <Star
+                            className={`w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-150 ${
+                              isFilled
+                                ? 'fill-amber-400 text-amber-500 scale-110'
+                                : 'text-slate-300 hover:text-slate-400'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {/* Rating Label Indicator */}
+                  <div className="text-xs font-semibold text-slate-600 min-h-[1.25rem]">
+                    {(hoveredStars || selectedStars) > 0 && (
+                      <span className="text-agri-700">
+                        {
+                          ['Poor', 'Fair', 'Good', 'Very Good', 'Outstanding!'][
+                            (hoveredStars || selectedStars) - 1
+                          ]
+                        }
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Optional Feedback */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <label
+                      htmlFor="feedback-text"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700"
+                    >
+                      Feedback & Suggestions <span className="text-slate-400 font-normal lowercase">(optional)</span>
+                    </label>
+                    <span className="text-[11px] text-slate-400">
+                      {feedbackText.length}/500
+                    </span>
+                  </div>
+                  <textarea
+                    id="feedback-text"
+                    value={feedbackText}
+                    onChange={(e) => setFeedbackText(e.target.value.slice(0, 500))}
+                    placeholder="Tell us about your experience using the AI scanner, mandi price transparency, or selling crops..."
+                    rows={4}
+                    className="w-full text-sm rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-agri-500 focus:ring-2 focus:ring-agri-200 outline-none transition-all placeholder:text-slate-400 bg-white"
+                  />
+                </div>
+
+                {/* Submit button */}
+                <button
+                  type="submit"
+                  disabled={submittingRating || selectedStars === 0}
+                  className={`w-full py-3 px-5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    submittingRating || selectedStars === 0
+                      ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
+                      : 'bg-gradient-to-r from-agri-600 to-emerald-600 hover:from-agri-700 hover:to-emerald-700 text-white shadow-agri-600/20 hover:shadow-lg active:scale-[0.99]'
+                  }`}
+                >
+                  {submittingRating ? (
+                    <span className="inline-flex items-center gap-2">
+                      <svg
+                        className="animate-spin h-4 w-4 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v8z"
+                        />
+                      </svg>
+                      Submitting Rating...
+                    </span>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Submit Rating</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
+
+            {/* Right Column: Live Rating Summary & Real Breakdown */}
+            <div className="lg:col-span-6 space-y-6">
+              {/* Summary Card */}
+              <div className="bg-slate-50/80 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                  <div className="space-y-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Overall Rating
+                    </span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl sm:text-5xl font-black font-display text-slate-900 tracking-tight">
+                        {ratingSummary.totalRatings > 0 ? ratingSummary.averageRating.toFixed(1) : '0.0'}
+                      </span>
+                      <span className="text-lg text-slate-400 font-bold">/ 5.0</span>
+                    </div>
+                  </div>
+
+                  {/* Rating Stars Visual */}
+                  <div className="space-y-1 text-left sm:text-right">
+                    <div className="flex items-center gap-1 sm:justify-end">
+                      {[1, 2, 3, 4, 5].map((star) => {
+                        const filled = star <= Math.round(ratingSummary.averageRating);
+                        return (
+                          <Star
+                            key={star}
+                            className={`w-5 h-5 ${
+                              filled && ratingSummary.totalRatings > 0
+                                ? 'fill-amber-400 text-amber-500'
+                                : 'text-slate-300'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                    <p className="text-xs text-slate-500 font-medium">
+                      {ratingSummary.totalRatings === 1
+                        ? '1 verified rating'
+                        : `${ratingSummary.totalRatings} verified ratings`}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Rating Distribution Breakdown */}
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Rating Distribution
+                  </h4>
+                  {[5, 4, 3, 2, 1].map((stars) => {
+                    const count = ratingSummary.distribution?.[stars] || 0;
+                    const percent = ratingSummary.percentages?.[stars] || 0;
+                    return (
+                      <div key={stars} className="flex items-center gap-3 text-xs">
+                        <span className="w-12 font-semibold text-slate-600 flex items-center gap-1 shrink-0">
+                          {stars} <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500 inline" />
+                        </span>
+                        <div className="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-agri-500 to-emerald-500 rounded-full transition-all duration-500"
+                            style={{ width: `${percent}%` }}
+                          />
+                        </div>
+                        <span className="w-12 text-right text-slate-500 font-medium shrink-0">
+                          {count} ({percent}%)
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Recent Community Feedback */}
+              {recentReviews.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4 text-agri-600" />
+                    <span>Recent Farmer Feedback</span>
+                  </h4>
+                  <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                    {recentReviews
+                      .filter((r) => r.feedback && r.feedback.trim().length > 0)
+                      .slice(0, 4)
+                      .map((review, idx) => (
+                        <div
+                          key={review.id || idx}
+                          className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-1.5 shadow-sm"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-1">
+                              {[1, 2, 3, 4, 5].map((s) => (
+                                <Star
+                                  key={s}
+                                  className={`w-3.5 h-3.5 ${
+                                    s <= review.stars
+                                      ? 'fill-amber-400 text-amber-500'
+                                      : 'text-slate-300'
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                            <span className="text-[10px] text-slate-400">
+                              {review.createdAt
+                                ? new Date(review.createdAt).toLocaleDateString('en-IN', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric'
+                                  })
+                                : 'Recent'}
+                            </span>
+                          </div>
+                          <p className="text-slate-700 leading-relaxed italic">
+                            "{review.feedback}"
+                          </p>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>

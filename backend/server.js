@@ -14,6 +14,7 @@ import knowledgeRoutes from './routes/knowledgeRoutes.js';
 import videoRoutes from './routes/videoRoutes.js';
 import soilHealthRoutes from './routes/soilHealthRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import ratingRoutes from './routes/ratingRoutes.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -96,6 +97,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/knowledge', knowledgeRoutes);
 app.use('/api/videos', videoRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/ratings', ratingRoutes);
 
 // Health Check
 app.get('/api/health', (req, res) => {
@@ -122,7 +124,8 @@ const apiInfoHandler = (req, res) => {
       '/api/admin/dashboard/stats',
       '/api/admin/posts',
       '/api/admin/videos',
-      '/api/admin/fertilizers'
+      '/api/admin/fertilizers',
+      '/api/ratings'
     ]
   });
 };
