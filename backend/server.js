@@ -80,6 +80,9 @@ app.use((req, res, next) => {
 
 // Normalize route prefix when invoked via Vercel serverless functions
 app.use((req, res, next) => {
+  if (req.url.startsWith('/api/api/')) {
+    req.url = req.url.replace(/^\/api\/api\//, '/api/');
+  }
   if (!req.url.startsWith('/api') && !req.url.startsWith('/images') && req.url !== '/') {
     req.url = '/api' + (req.url.startsWith('/') ? req.url : '/' + req.url);
   }

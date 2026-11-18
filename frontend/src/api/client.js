@@ -1,5 +1,8 @@
-const rawApiBase = import.meta.env.VITE_API_BASE_URL || '/api';
-const API_BASE = rawApiBase.replace(/\/+$/, '');
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '/api').trim();
+let API_BASE = rawApiBase.replace(/\/+$/, '');
+if (!API_BASE.endsWith('/api')) {
+  API_BASE = API_BASE ? `${API_BASE}/api` : '/api';
+}
 
 function imageBlobFromDataUrl(dataUrl) {
   const match = /^data:(image\/(?:jpeg|png|webp|avif));base64,([A-Za-z0-9+/]+={0,2})$/i.exec(dataUrl);
@@ -71,21 +74,13 @@ export async function fetchApi(endpoint, options = {}) {
     headers['Content-Type'] = 'application/json';
   }
 
-  // Normalize endpoint: ensure leading slash
-  let cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-
-  // If API_BASE ends with /api and cleanEndpoint starts with /api/, avoid duplicate
-  if (API_BASE.endsWith('/api') && cleanEndpoint.startsWith('/api/')) {
-    cleanEndpoint = cleanEndpoint.substring(4);
+  // Normalize endpoint: ensure leading slash, and strip any leading /api prefix to eliminate duplicate /api
+  let cleanEndpoint = endpoint.trim().replace(/^(\/?api)+(\/|$)/i, '/');
+  if (!cleanEndpoint.startsWith('/')) {
+    cleanEndpoint = `/${cleanEndpoint}`;
   }
 
-  // If API_BASE is an absolute URL without /api and endpoint doesn't have /api, prepend /api
-  let finalUrl;
-  if (/^https?:\/\//i.test(API_BASE) && !API_BASE.endsWith('/api') && !cleanEndpoint.startsWith('/api')) {
-    finalUrl = `${API_BASE}/api${cleanEndpoint}`;
-  } else {
-    finalUrl = `${API_BASE}${cleanEndpoint}`;
-  }
+  const finalUrl = `${API_BASE}${cleanEndpoint}`;
 
   try {
     const response = await fetch(finalUrl, {
