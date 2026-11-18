@@ -18,59 +18,59 @@ import {
 
 const COMMON_SOIL_TYPES = [
   {
-    type: 'Black Cotton Soil (Regur)',
-    color: '#34495e',
-    texture: 'Clayey, deep, expands when wet, contracts with cracks when dry',
-    retention: 'Very High Water Retention',
-    ph: '7.5 - 8.5 (Slightly Alkaline)',
-    bestCrops: ['Cotton', 'Sugarcane', 'Soybean', 'Wheat', 'Chilli', 'Gram'],
-    nitrogen: 'Low to Medium',
-    phosphorus: 'Low',
-    potassium: 'High',
-  },
-  {
     type: 'Red & Laterite Soil',
     color: '#c0392b',
     texture: 'Porous, friable, rich in iron oxide, well-drained',
     retention: 'Low to Moderate Water Retention',
-    ph: '5.5 - 6.8 (Slightly Acidic)',
+    ph: '5.5 - 6.8 (Typically Slightly Acidic to Neutral)',
     bestCrops: ['Groundnut', 'Ragi (Finger Millet)', 'Potato', 'Pulses', 'Tobacco', 'Cashew'],
-    nitrogen: 'Low',
-    phosphorus: 'Low to Medium',
-    potassium: 'Medium',
+    nitrogen: 'Unmeasured without laboratory soil test',
+    phosphorus: 'Unmeasured without laboratory soil test',
+    potassium: 'Unmeasured without laboratory soil test',
+  },
+  {
+    type: 'Black Cotton Soil (Regur)',
+    color: '#34495e',
+    texture: 'Clayey, deep, expands when wet, contracts with cracks when dry',
+    retention: 'Very High Water Retention',
+    ph: '7.5 - 8.5 (Typically Mild Alkaline)',
+    bestCrops: ['Cotton', 'Sugarcane', 'Soybean', 'Wheat', 'Chilli', 'Gram'],
+    nitrogen: 'Unmeasured without laboratory soil test',
+    phosphorus: 'Unmeasured without laboratory soil test',
+    potassium: 'Unmeasured without laboratory soil test',
   },
   {
     type: 'Alluvial Loamy Soil',
     color: '#8d6e63',
     texture: 'Balanced loam, high silt content, highly fertile',
     retention: 'Optimal Water & Nutrient Retention',
-    ph: '6.5 - 7.5 (Neutral)',
-    bestCrops: ['Paddy (Rice)', 'Wheat', 'Maize', 'Sugarcane', 'Vegetables', 'Jute'],
-    nitrogen: 'Medium',
-    phosphorus: 'Medium to High',
-    potassium: 'High',
+    ph: '6.5 - 7.5 (Typically Neutral)',
+    bestCrops: ['Wheat', 'Paddy (Rice)', 'Maize', 'Sugarcane', 'Vegetables', 'Jute'],
+    nitrogen: 'Unmeasured without laboratory soil test',
+    phosphorus: 'Unmeasured without laboratory soil test',
+    potassium: 'Unmeasured without laboratory soil test',
   },
   {
     type: 'Clay Loam Soil',
     color: '#5d4037',
     texture: 'Dense, rich in organic matter, slow internal drainage',
     retention: 'High Water Retention',
-    ph: '6.8 - 7.8 (Neutral to Mild Alkaline)',
-    bestCrops: ['Paddy', 'Banana', 'Wheat', 'Soybean', 'Leafy Vegetables'],
-    nitrogen: 'Medium',
-    phosphorus: 'Medium',
-    potassium: 'High',
+    ph: '6.8 - 7.8 (Typically Neutral to Mild Alkaline)',
+    bestCrops: ['Paddy (Rice)', 'Banana', 'Wheat', 'Soybean', 'Leafy Vegetables'],
+    nitrogen: 'Unmeasured without laboratory soil test',
+    phosphorus: 'Unmeasured without laboratory soil test',
+    potassium: 'Unmeasured without laboratory soil test',
   },
   {
     type: 'Sandy Loam (Coastal & Riverine)',
     color: '#d4ac0d',
     texture: 'Light, coarse-grained, fast internal drainage, rapid warming',
     retention: 'Low Water Retention (Frequent Irrigation Needed)',
-    ph: '6.0 - 7.0 (Slightly Acidic to Neutral)',
-    bestCrops: ['Groundnut', 'Watermelon', 'Coconut', 'Cashew', 'Sesame', 'Carrot'],
-    nitrogen: 'Very Low',
-    phosphorus: 'Low',
-    potassium: 'Low to Medium',
+    ph: '6.0 - 7.0 (Typically Slightly Acidic to Neutral)',
+    bestCrops: ['Maize', 'Groundnut', 'Watermelon', 'Coconut', 'Cashew', 'Sesame'],
+    nitrogen: 'Unmeasured without laboratory soil test',
+    phosphorus: 'Unmeasured without laboratory soil test',
+    potassium: 'Unmeasured without laboratory soil test',
   }
 ];
 
@@ -79,6 +79,8 @@ export default function SoilHealthPage({ embedded = false }) {
   const [selectedSoil, setSelectedSoil] = useState(COMMON_SOIL_TYPES[0]);
   const [uploadedSoilImage, setUploadedSoilImage] = useState(null);
   const [soilImagePreview, setSoilImagePreview] = useState(null);
+  const [aiDetectedSoilType, setAiDetectedSoilType] = useState(null);
+  const [isClassifyingPhoto, setIsClassifyingPhoto] = useState(false);
 
   // Field test card form state
   const [phVal, setPhVal] = useState('6.8');
@@ -86,19 +88,60 @@ export default function SoilHealthPage({ embedded = false }) {
   const [phosphorusVal, setPhosphorusVal] = useState('18');
   const [potassiumVal, setPotassiumVal] = useState('280');
   const [organicCarbonVal, setOrganicCarbonVal] = useState('0.55');
-  const [targetCrop, setTargetCrop] = useState('Paddy (Rice)');
+  const [targetCrop, setTargetCrop] = useState('Groundnut');
   const [waterSource, setWaterSource] = useState('Borewell & Drip');
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [assessmentResult, setAssessmentResult] = useState(null);
   const fileInputRef = useRef(null);
 
-  const handleSoilPhoto = (e) => {
+  const handleSoilPhoto = async (e) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setUploadedSoilImage(file);
-      const url = URL.createObjectURL(file);
-      setSoilImagePreview(url);
+    if (!file) return;
+
+    setUploadedSoilImage(file);
+    const url = URL.createObjectURL(file);
+    setSoilImagePreview(url);
+    setIsClassifyingPhoto(true);
+
+    try {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64Data = reader.result;
+        try {
+          const res = await fetchApi('/soil-health/analyze-image', {
+            method: 'POST',
+            body: JSON.stringify({
+              base64Data,
+              filename: file.name
+            })
+          });
+
+          if (res && res.success && res.soilType) {
+            setAiDetectedSoilType(res.soilType);
+            const rawType = res.soilType.toLowerCase();
+            const matched = COMMON_SOIL_TYPES.find(st => {
+              const t = st.type.toLowerCase();
+              if (rawType.includes('red') && t.includes('red')) return true;
+              if (rawType.includes('black') && t.includes('black')) return true;
+              if (rawType.includes('sandy') && t.includes('sandy')) return true;
+              if (rawType.includes('clay') && t.includes('clay')) return true;
+              if (rawType.includes('alluvial') && t.includes('alluvial')) return true;
+              return false;
+            });
+            if (matched) {
+              setSelectedSoil(matched);
+            }
+          }
+        } catch (apiErr) {
+          console.warn('Soil photo AI classification error:', apiErr);
+        } finally {
+          setIsClassifyingPhoto(false);
+        }
+      };
+      reader.readAsDataURL(file);
+    } catch {
+      setIsClassifyingPhoto(false);
     }
   };
 
@@ -123,13 +166,16 @@ export default function SoilHealthPage({ embedded = false }) {
 
       if (data && data.success && data.assessment) {
         setAssessmentResult({
-          soilType: selectedSoil.type,
-          crop: targetCrop,
-          recommendations: generateLocalAdvisories(),
+          isLabTest: activeTab === 'labcard',
+          soilType: data.assessment.soil_type || selectedSoil.type,
+          crop: data.assessment.crop || targetCrop,
+          recommendations: data.assessment.recommendations || [],
           id: data.assessment.id || `soil-${Date.now()}`
         });
       } else {
+        // Fallback robust structure if offline
         setAssessmentResult({
+          isLabTest: activeTab === 'labcard',
           soilType: selectedSoil.type,
           crop: targetCrop,
           recommendations: generateLocalAdvisories(),
@@ -138,6 +184,7 @@ export default function SoilHealthPage({ embedded = false }) {
       }
     } catch {
       setAssessmentResult({
+        isLabTest: activeTab === 'labcard',
         soilType: selectedSoil.type,
         crop: targetCrop,
         recommendations: generateLocalAdvisories(),
@@ -150,36 +197,28 @@ export default function SoilHealthPage({ embedded = false }) {
   };
 
   const generateLocalAdvisories = () => {
-    const phNum = parseFloat(phVal) || 7.0;
-    const nNum = parseFloat(nitrogenVal) || 200;
-    const pNum = parseFloat(phosphorusVal) || 16;
-    const kNum = parseFloat(potassiumVal) || 250;
-    const ocNum = parseFloat(organicCarbonVal) || 0.5;
-
-    return {
-      phStatus: phNum < 6.5 ? 'Acidic Soil' : phNum > 7.5 ? 'Alkaline Soil' : 'Optimal Neutral Range',
-      phAdvisory: phNum < 6.5
-        ? 'Apply Agricultural Lime (Calcitic Limestone) @ 250-300 kg/acre to neutralize acidity.'
-        : phNum > 7.5
-          ? 'Apply Agricultural Gypsum @ 200 kg/acre and incorporate green manure (Dhaincha/Sunn hemp).'
-          : 'Soil pH is well-balanced for broad-spectrum nutrient availability.',
-      npkStatus: {
-        nitrogen: nNum < 280 ? 'Low (Deficit)' : nNum <= 560 ? 'Medium (Adequate)' : 'High',
-        phosphorus: pNum < 23 ? 'Low (Deficit)' : pNum <= 56 ? 'Medium (Adequate)' : 'High',
-        potassium: kNum < 145 ? 'Low (Deficit)' : kNum <= 335 ? 'Medium (Adequate)' : 'High',
-      },
-      fertilizerSchedule: [
-        'Basal Dressing (At Sowing/Transplanting): 50% Nitrogen + 100% Phosphorus (DAP) + 50% Potash (MOP).',
-        'Vegetative Stage (30-35 Days): 25% Nitrogen top-dressed as Neem-Coated Urea.',
-        'Flowering / Booting Stage (55-60 Days): Remaining 25% Nitrogen + 50% Potash to enhance grain/fruit filling.'
-      ],
-      organicCorrection: [
-        `Incorporate well-decomposed Farm Yard Manure (FYM) @ 4-5 tonnes/acre to boost Organic Carbon from current ${ocNum}%.`,
-        'Seed inoculation with Azotobacter / Rhizobium bio-fertilizer (200g per 10kg seed) to fix atmospheric nitrogen organically.',
-        'Apply Trichoderma viride @ 2.5 kg/acre mixed in compost to suppress soil-borne fungal pathogens.'
-      ],
-      suitableRotation: selectedSoil.bestCrops
-    };
+    const recs = [];
+    recs.push({
+      recommendation_type: 'Soil Physical Management',
+      recommendation: `Physical soil conditioning tailored for ${selectedSoil.type}: ${selectedSoil.texture}. Water retention capacity: ${selectedSoil.retention}.`
+    });
+    recs.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: `Targeted cultivation strategy for ${targetCrop} in ${selectedSoil.type}.`
+    });
+    recs.push({
+      recommendation_type: 'Balanced Nutrient Practice',
+      recommendation: `Crop-specific nutrient balancing for ${targetCrop}. Maintain organic matter incorporation and split fertilizer applications based on physiological stages.`
+    });
+    recs.push({
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: `Phase 1 (Basal): Initial root establishment dose. Phase 2 (Vegetative): Active tillering/branching top-dressing. Phase 3 (Flowering/Fruiting): Yield development application.`
+    });
+    recs.push({
+      recommendation_type: 'Scientific Limitation Notice',
+      recommendation: 'Visual assessment only. Exact numeric NPK/pH laboratory values are unmeasured without a certified Soil Health Card laboratory test.'
+    });
+    return recs;
   };
 
   return (
@@ -336,14 +375,15 @@ export default function SoilHealthPage({ embedded = false }) {
                     onChange={(e) => setTargetCrop(e.target.value)}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 focus:ring-2 focus:ring-agri-500 focus:outline-none"
                   >
+                    <option value="Groundnut">Groundnut</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Maize">Maize</option>
                     <option value="Paddy (Rice)">Paddy (Rice)</option>
                     <option value="Tomato">Tomato</option>
-                    <option value="Cotton">Cotton</option>
-                    <option value="Maize">Maize</option>
                     <option value="Chilli">Chilli</option>
-                    <option value="Groundnut">Groundnut</option>
-                    <option value="Wheat">Wheat</option>
                     <option value="Sugarcane">Sugarcane</option>
+                    <option value="Soybean">Soybean</option>
                   </select>
                 </div>
 
@@ -466,63 +506,136 @@ export default function SoilHealthPage({ embedded = false }) {
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 space-y-6 animate-fadeIn">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div>
-              <span className="text-[11px] font-bold text-agri-700 uppercase tracking-wider block">SOIL TEST ADVISORY GENERATED</span>
+              <div className="flex items-center gap-2 mb-1">
+                <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${
+                  assessmentResult.isLabTest 
+                    ? 'bg-purple-50 text-purple-700 border-purple-200' 
+                    : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                }`}>
+                  {assessmentResult.isLabTest ? 'Certified Laboratory Soil Health Card Analysis' : 'Visual Soil Profile & Agronomic Assessment (Level 1)'}
+                </span>
+              </div>
               <h3 className="text-2xl font-black text-slate-900 font-display mt-0.5">
                 {assessmentResult.crop} • {assessmentResult.soilType}
               </h3>
             </div>
-            <span className="px-3.5 py-1.5 rounded-full bg-agri-50 text-agri-700 text-xs font-bold border border-agri-200 self-start sm:self-auto">
+            <span className="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-bold border border-slate-200 self-start sm:self-auto">
               ID: {assessmentResult.id}
             </span>
           </div>
 
-          {/* Quick Nutrient Balance Scorecard */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="text-slate-500 text-xs font-medium block">pH Reaction Status</span>
-              <strong className="text-sm font-bold text-slate-900 block">{assessmentResult.recommendations.phStatus}</strong>
+          {/* Scientific Measurement vs Estimation Notice */}
+          {!assessmentResult.isLabTest ? (
+            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 text-sky-950 text-xs space-y-1">
+              <div className="flex items-center gap-2 font-bold text-sky-900">
+                <ShieldAlert className="w-4 h-4 text-sky-600 shrink-0" />
+                <span>AI Visual Estimation & Crop Agronomic Profile (No Laboratory Test)</span>
+              </div>
+              <p className="text-sky-800 leading-relaxed text-[11px]">
+                Physical soil characteristics and crop compatibility are estimated based on soil morphology. Exact numeric chemical values (NPK, Organic Carbon, and Micronutrients) are not measured without a laboratory Soil Health Card test.
+              </p>
             </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="text-slate-500 text-xs font-medium block">Nitrogen Availability</span>
-              <strong className="text-sm font-bold text-slate-900 block">{assessmentResult.recommendations.npkStatus?.nitrogen}</strong>
+          ) : (
+            <div className="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 text-purple-950 text-xs space-y-1">
+              <div className="flex items-center gap-2 font-bold text-purple-900">
+                <CheckCircle className="w-4 h-4 text-purple-600 shrink-0" />
+                <span>Certified Laboratory Soil Health Card Calibration</span>
+              </div>
+              <p className="text-purple-800 leading-relaxed text-[11px]">
+                Calibrated against official ICAR / Soil Health Card standard fertility reference benchmarks.
+              </p>
             </div>
+          )}
 
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="text-slate-500 text-xs font-medium block">Phosphorus Level</span>
-              <strong className="text-sm font-bold text-slate-900 block">{assessmentResult.recommendations.npkStatus?.phosphorus}</strong>
+          {/* Quick Nutrient & Physical Profile Scorecard */}
+          {assessmentResult.isLabTest ? (
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">pH Reaction</span>
+                <strong className="text-sm font-bold text-slate-900 block">{phVal}</strong>
+                <span className="text-[10px] text-slate-500">{parseFloat(phVal) < 6.5 ? 'Acidic' : parseFloat(phVal) > 7.5 ? 'Alkaline' : 'Neutral'}</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Nitrogen (N)</span>
+                <strong className="text-sm font-bold text-slate-900 block">{nitrogenVal} kg/ha</strong>
+                <span className="text-[10px] text-slate-500">{parseFloat(nitrogenVal) < 280 ? 'Low Deficit' : 'Adequate'}</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Phosphorus (P)</span>
+                <strong className="text-sm font-bold text-slate-900 block">{phosphorusVal} kg/ha</strong>
+                <span className="text-[10px] text-slate-500">{parseFloat(phosphorusVal) < 23 ? 'Low Deficit' : 'Adequate'}</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Potash (K)</span>
+                <strong className="text-sm font-bold text-slate-900 block">{potassiumVal} kg/ha</strong>
+                <span className="text-[10px] text-slate-500">{parseFloat(potassiumVal) < 145 ? 'Low Deficit' : 'Adequate'}</span>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Organic Carbon</span>
+                <strong className="text-sm font-bold text-slate-900 block">{organicCarbonVal}%</strong>
+                <span className="text-[10px] text-slate-500">{parseFloat(organicCarbonVal) < 0.5 ? 'Low' : 'Optimal'}</span>
+              </div>
             </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="text-slate-500 text-xs font-medium block">Potash Level</span>
-              <strong className="text-sm font-bold text-slate-900 block">{assessmentResult.recommendations.npkStatus?.potassium}</strong>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Physical Texture</span>
+                <strong className="text-xs font-bold text-slate-900 block">{selectedSoil.texture}</strong>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Water Retention</span>
+                <strong className="text-xs font-bold text-slate-900 block">{selectedSoil.retention}</strong>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                <span className="text-slate-500 text-[10px] font-bold uppercase block">Typical pH Reaction</span>
+                <strong className="text-xs font-bold text-slate-900 block">{selectedSoil.ph}</strong>
+                <span className="text-[10px] text-emerald-700 font-medium block">Morphological baseline</span>
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* Split Fertilizer Schedule */}
-          <div className="p-5 rounded-2xl bg-agri-50/70 border border-agri-200 text-agri-950 space-y-3">
-            <h4 className="text-sm font-bold text-agri-900">Targeted Split Application Timing (N-P-K)</h4>
-            <div className="space-y-2 text-xs text-agri-900">
-              {assessmentResult.recommendations.fertilizerSchedule?.map((step, idx) => (
-                <div key={idx} className="flex items-start gap-2">
-                  <span className="font-extrabold text-agri-700 shrink-0">Phase {idx + 1}:</span>
-                  <span className="leading-relaxed">{step}</span>
+          {/* Dynamic Agronomic Advisory Blocks */}
+          <div className="space-y-4">
+            {Array.isArray(assessmentResult.recommendations) && assessmentResult.recommendations.map((rec, idx) => {
+              const type = rec.recommendation_type || 'Agronomic Advisory';
+              const isSynergy = type.includes('Synergy');
+              const isSchedule = type.includes('Split') || type.includes('Schedule');
+              const isNutrition = type.includes('Nutrient') || type.includes('Fertility');
+              const isPhysical = type.includes('Physical');
+              const isLimitation = type.includes('Limitation');
+
+              return (
+                <div 
+                  key={idx}
+                  className={`p-4 sm:p-5 rounded-2xl border text-xs space-y-2 ${
+                    isSynergy
+                      ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
+                      : isSchedule
+                        ? 'bg-agri-50/80 border-agri-200 text-agri-950'
+                        : isNutrition
+                          ? 'bg-amber-50/80 border-amber-200 text-amber-950'
+                          : isLimitation
+                            ? 'bg-slate-50 border-slate-200 text-slate-700'
+                            : 'bg-white border-slate-200 text-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-agri-600 shrink-0" />
+                      <span>{type}</span>
+                    </h4>
+                    {rec.source && (
+                      <span className="text-[10px] font-medium text-slate-500 italic bg-white/70 px-2.5 py-0.5 rounded-full border border-slate-200/60">
+                        {rec.source}
+                      </span>
+                    )}
+                  </div>
+                  <p className="leading-relaxed text-slate-800 text-xs sm:text-[13px]">
+                    {rec.recommendation}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Organic Correction */}
-          <div className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-950 space-y-3">
-            <h4 className="text-sm font-bold text-amber-900">Organic Soil Conditioning & Biological Boosters</h4>
-            <div className="space-y-2 text-xs text-amber-900">
-              {assessmentResult.recommendations.organicCorrection?.map((rec, idx) => (
-                <div key={idx} className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{rec}</span>
-                </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       )}

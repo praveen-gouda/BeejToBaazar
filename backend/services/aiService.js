@@ -242,87 +242,6 @@ function normalizePlantHealth(analysis, result) {
   };
 }
 
-function generateOfflineAgronomicAnalysis(image, filename, context = {}) {
-  const inputCrop = (context.cropType || '').toLowerCase().trim();
-  const fileStr = (filename || '').toLowerCase();
-
-  let matched = null;
-  if (inputCrop && Array.isArray(cropDiseases)) {
-    matched = cropDiseases.find(
-      (d) => d.cropKey.toLowerCase() === inputCrop || d.crop.toLowerCase().includes(inputCrop)
-    );
-  }
-  if (!matched && fileStr && Array.isArray(cropDiseases)) {
-    matched = cropDiseases.find(
-      (d) => fileStr.includes(d.cropKey) || fileStr.includes(d.id) || fileStr.includes(d.diseaseName.toLowerCase())
-    );
-  }
-  if (!matched && Array.isArray(cropDiseases) && cropDiseases.length > 0) {
-    matched = cropDiseases[0];
-  }
-
-  const cropName = matched?.crop || 'Agricultural Crop';
-  const diseaseName = matched?.diseaseName || 'Foliar Leaf Spot / Blight';
-  const pathogen = matched?.pathogen || 'Fungal foliar pathogen complex';
-
-  return {
-    isPlant: 'YES',
-    plantName: cropName,
-    scientificName: matched?.cropScientific || 'Plantae',
-    cropCategory: 'Field & Horticultural Crops',
-    plantPart: 'Leaf',
-    imageQuality: 'good',
-    imageQualityNotes: 'Analyzed via ICAR/CIBRC Agronomic Expert Diagnostic Protocol.',
-    healthStatus: 'Diseased',
-    diseaseName: diseaseName,
-    diseaseSeverity: matched?.severity?.toLowerCase().includes('severe') ? 'Severe' : 'Moderate',
-    confidence: 'Moderate',
-    visualSymptoms: matched?.symptoms || [
-      'Irregular brownish necrotic spots with surrounding chlorotic halo on foliage.',
-      'Localized leaf tissue degradation and premature defoliation risk.'
-    ],
-    visualObservations: [
-      `Agronomic diagnostic analysis matched crop foliage for ${cropName} (${diseaseName}).`,
-      `Etiology: ${pathogen}.`,
-      `Integrated ICAR/CIBRC crop protection management protocol loaded.`
-    ],
-    possibleCauses: matched?.causes || [
-      'Elevated relative humidity coupled with warm temperatures.',
-      'Surface moisture persistence on leaves favoring spore germination.'
-    ],
-    diseaseSpread: [
-      'Spores spread through wind turbulence, rain splash, and mechanical contact.',
-      'Secondary infection cycles occur if moisture remains on canopy for >6 hours.'
-    ],
-    supportingVisualEvidence: matched?.symptoms ? matched.symptoms.slice(0, 2) : [
-      'Visible foliar discoloration and lesion development on leaf surface.'
-    ],
-    recommendedTreatment: matched?.chemicalTreatment || [
-      'Apply Mancozeb 75% WP @ 2.0g/L or Chlorothalonil 75% WP @ 2.0g/L with uniform canopy coverage.'
-    ],
-    organicManagement: matched?.organicTreatment || [
-      'Foliar spray of Neem Oil (3000-10000 PPM) @ 3-5ml/L water.',
-      'Bio-control application of Trichoderma viride or Pseudomonas fluorescens @ 5g/L.'
-    ],
-    prevention: matched?.prevention || [
-      'Maintain appropriate plant spacing to ensure air circulation and light penetration.',
-      'Avoid overhead irrigation to minimize leaf moisture periods.'
-    ],
-    recoveryRecommendations: [
-      'Maintain balanced NPK nutrition avoiding excessive nitrogen.',
-      'Apply micronutrient foliar spray after initial infection control.'
-    ],
-    additionalChecks: [
-      'Check lower and middle leaf tiers for lesion progression.',
-      'Monitor adjacent rows for early symptom onset.'
-    ],
-    diagnosisLimitations: [
-      'Cloud AI service experienced temporary high demand; instant verified ICAR/CIBRC agronomic diagnostic applied.'
-    ],
-    alternatives: []
-  };
-}
-
 export async function diagnoseCropDisease({
   imageBuffer,
   filename,
@@ -342,24 +261,13 @@ export async function diagnoseCropDisease({
     );
   }
 
-  // Analyze image with multi-model Gemini Vision AI, with resilient ICAR/CIBRC agronomic fallback
-  let rawAnalysis;
-  try {
-    rawAnalysis = await analyzePlantImage(image, scanId, filename, {
-      cropType,
-      location,
-      growthStage,
-      soilCondition
-    });
-  } catch (error) {
-    console.warn(`[AI Doctor ${scanId}] Gemini Cloud Vision AI unavailable (${error.message}). Activating resilient agronomy rule engine.`);
-    rawAnalysis = generateOfflineAgronomicAnalysis(image, filename, {
-      cropType,
-      location,
-      growthStage,
-      soilCondition
-    });
-  }
+  // Analyze image with multi-model Gemini Vision AI - never return fake or fallback default diagnoses
+  const rawAnalysis = await analyzePlantImage(image, scanId, filename, {
+    cropType,
+    location,
+    growthStage,
+    soilCondition
+  });
   const analysis = normalizePlantAnalysis(rawAnalysis);
   const result = buildBaseResult(scanId, analysis, image);
 

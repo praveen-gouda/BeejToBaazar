@@ -1,15 +1,10 @@
 // BeejToBaazar Multilingual AI Krishi Assistant (ಕೃಷಿ ಮಿತ್ರ / कृषि मित्र)
 // Powered by Google Gemini Generative AI
 
-const CANDIDATE_MODELS = [
-  process.env.GEMINI_MODEL,
-  'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-3.8-flash'
-].filter(Boolean);
+import { getGeminiApiKey, getGeminiCandidateModels } from './geminiConfig.js';
 
 function getApiKey() {
-  return process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  return getGeminiApiKey();
 }
 
 const SYSTEM_PROMPT = `You are BeejToBaazar AI Krishi Assistant (ಕೃಷಿ ಮಿತ್ರ / कृषि मित्र), an empathetic, expert Indian Agronomist and Crop Scientist dedicated to serving farmers across India.
@@ -92,7 +87,7 @@ export async function askKrishiAssistant({
   });
 
   let lastError = null;
-  const modelsToTry = Array.from(new Set(CANDIDATE_MODELS));
+  const modelsToTry = getGeminiCandidateModels('gemini-flash-lite-latest');
 
   for (const model of modelsToTry) {
     try {

@@ -18,122 +18,207 @@ import { soilHealthDb } from '../database/soilHealthDb.js';
 /**
  * Generate Level 1 Preliminary Soil Management Guidance
  */
+export function normalizeSoilType(soilType = '') {
+  const s = String(soilType).toLowerCase();
+  if (s.includes('black') || s.includes('regur')) return 'Black Cotton Soil';
+  if (s.includes('red') || s.includes('laterite')) return 'Red & Laterite Soil';
+  if (s.includes('sandy')) return 'Sandy Loam';
+  if (s.includes('clay')) return 'Clay Loam Soil';
+  if (s.includes('alluvial') || s.includes('loam')) return 'Alluvial Loamy Soil';
+  return 'Alluvial Loamy Soil';
+}
+
+export function normalizeCropName(crop = '') {
+  const c = String(crop).toLowerCase();
+  if (c.includes('groundnut') || c.includes('peanut')) return 'Groundnut';
+  if (c.includes('cotton')) return 'Cotton';
+  if (c.includes('wheat')) return 'Wheat';
+  if (c.includes('maize') || c.includes('corn')) return 'Maize';
+  if (c.includes('paddy') || c.includes('rice')) return 'Paddy (Rice)';
+  if (c.includes('tomato')) return 'Tomato';
+  if (c.includes('chilli') || c.includes('chili')) return 'Chilli';
+  if (c.includes('sugarcane')) return 'Sugarcane';
+  if (c.includes('soybean')) return 'Soybean';
+  return crop.trim() || 'General Field Crop';
+}
+
+/**
+ * Generate Level 1 Preliminary Soil Management Guidance
+ */
 export function generatePreliminaryGuidance({ soilType, crop, waterAvailability, irrigation, previousCrop, previousCropCondition, fertilizerHistory, cropProblems, riskAnswers }) {
   const recommendations = [];
+  const normalizedSoil = normalizeSoilType(soilType);
+  const normalizedCrop = normalizeCropName(crop);
 
-  // 1. Soil-Type Specific Physical Management
-  if (soilType === 'Black Soil') {
+  // 1. Soil-Type Specific Physical & Moisture Retention Management
+  if (normalizedSoil === 'Black Cotton Soil') {
     recommendations.push({
       recommendation_type: 'Soil Physical Management',
-      recommendation: 'Black soils have heavy clay content and high moisture retention. To prevent soil compaction and waterlogging in wet conditions, practice broad-bed and furrow (BBF) or ridge-and-furrow planting. Ensure field drainage channels are clear.',
+      recommendation: 'Black Cotton soils contain high montmorillonite clay with exceptional water retention, swelling when wet and developing deep cracks when dry. To prevent waterlogging and subsoil compaction during monsoons, practice broad-bed and furrow (BBF) or ridge planting. Avoid heavy tillage operations when soil is wet.',
       source: 'ICAR All India Coordinated Research Project on Black Soils'
     });
-  } else if (soilType === 'Red Soil') {
+  } else if (normalizedSoil === 'Red & Laterite Soil') {
     recommendations.push({
       recommendation_type: 'Soil Physical Management',
-      recommendation: 'Red soils are naturally permeable, well-aerated, but prone to rapid leaching and crust formation. Apply organic mulch or straw cover to conserve root-zone moisture and prevent crusting after rains.',
+      recommendation: 'Red & Laterite soils are porous, rich in iron/aluminum oxides, and naturally well-drained, but have low water retention and are prone to surface crusting and nutrient leaching. Apply organic mulching (crop straw or dry leaves) to conserve root-zone moisture and prevent crust formation after rain.',
       source: 'ICAR National Bureau of Soil Survey & Land Use Planning'
     });
-  } else if (soilType === 'Clay Soil') {
+  } else if (normalizedSoil === 'Sandy Loam') {
     recommendations.push({
       recommendation_type: 'Soil Physical Management',
-      recommendation: 'Heavy clay soils can swell when wet and crack when dry. Avoid tilling or moving heavy machinery when wet to prevent severe subsoil compaction. Incorporate bulk organic matter to improve aeration.',
-      source: 'State Agricultural University (SAU) Agronomy Guide'
+      recommendation: 'Sandy Loam soils have coarse particle structure, high infiltration, and low moisture/nutrient retention. Incorporate heavy doses of compost or vermicompost to build cation exchange capacity and prevent rapid percolation losses.',
+      source: 'State Agricultural University (SAU) Dryland Soil Management'
+    });
+  } else if (normalizedSoil === 'Clay Loam Soil') {
+    recommendations.push({
+      recommendation_type: 'Soil Physical Management',
+      recommendation: 'Clay Loam soils have dense texture and slow internal percolation with high natural nutrient holding. Deep summer ploughing improves aeration and subsoil porosity. Ensure surface field drainage channels are clear.',
+      source: 'ICAR Soil Physics & Tillage Protocols'
     });
   } else {
-    // Alluvial Soil
+    // Alluvial Loamy Soil
     recommendations.push({
       recommendation_type: 'Soil Physical Management',
-      recommendation: 'Alluvial soils offer deep, fertile rooting profiles. Maintain good physical condition through balanced tillage and crop rotation to avoid hardpan formation below plough layer.',
+      recommendation: 'Alluvial Loamy soils offer balanced silt-loam texture, optimal aeration, and deep fertile rooting profiles. Practice minimum tillage and crop rotation to prevent hardpan formation beneath the active plough layer.',
       source: 'ICAR Indo-Gangetic Plains Soil Research'
     });
   }
 
-  // 2. Organic Matter Management
-  recommendations.push({
-    recommendation_type: 'Organic Matter Management',
-    recommendation: `Apply 4–6 tonnes/acre of well-rotted farmyard manure (FYM), compost, or vermicompost 2–3 weeks before sowing ${crop || 'your crop'}. This enhances microbial activity and buffers soil against drought.`,
-    source: 'General recommendation — soil test not available'
-  });
+  // 2. Soil & Crop Specific Synergy Strategy
+  if (normalizedSoil === 'Red & Laterite Soil' && normalizedCrop === 'Groundnut') {
+    recommendations.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: 'Red & Laterite soil is exceptionally well-suited for Groundnut cultivation. The friable, loose surface soil enables easy peg penetration into the soil bed without resistance, resulting in well-formed, clean pods. Ensure calcium and sulphur supplementation via gypsum during flowering.',
+      source: 'ICAR Directorate of Groundnut Research (DGR)'
+    });
+  } else if (normalizedSoil === 'Black Cotton Soil' && normalizedCrop === 'Cotton') {
+    recommendations.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: 'Black Cotton soil is the traditional agronomic home for Cotton due to its moisture-holding capacity through boll maturation. However, poor internal drainage poses root-rot risk during heavy rains. Plant on ridges or broad beds to elevate root crowns and provide drainage.',
+      source: 'ICAR Central Institute for Cotton Research (CICR)'
+    });
+  } else if (normalizedSoil === 'Alluvial Loamy Soil' && normalizedCrop === 'Wheat') {
+    recommendations.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: 'Alluvial Loamy soil provides ideal loam texture for Wheat crown root establishment and tillering. Ensure firm seedbed preparation with adequate basal phosphorus placement 3-5 cm below seed depth.',
+      source: 'ICAR Indian Institute of Wheat and Barley Research (IIWBR)'
+    });
+  } else if (normalizedSoil === 'Sandy Loam' && normalizedCrop === 'Maize') {
+    recommendations.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: 'Sandy Loam soils warm up rapidly and promote swift early maize root emergence, but nutrients and moisture leach quickly. For Maize in sandy loam, split nitrogen into 3-4 small top-dressings and utilize drip fertigation to minimize fertilizer leaching.',
+      source: 'ICAR Indian Institute of Maize Research (IIMR)'
+    });
+  } else if (normalizedSoil === 'Red & Laterite Soil' && normalizedCrop === 'Paddy (Rice)') {
+    recommendations.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: 'Growing Paddy in porous Red & Laterite soils leads to high water percolation losses. Puddle soil thoroughly with 4-5 tonnes/acre of decomposed farmyard manure or green manure (Dhaincha) to seal macropores and retain ponded water. Practice Alternate Wetting and Drying (AWD).',
+      source: 'ICAR National Rice Research Institute (NRRI)'
+    });
+  } else {
+    recommendations.push({
+      recommendation_type: 'Soil & Crop Synergy Strategy',
+      recommendation: `For ${normalizedCrop} in ${normalizedSoil}, balance root-zone aeration and moisture availability through organic manuring and tailored split irrigation intervals.`,
+      source: 'Integrated Crop-Soil Management Practice'
+    });
+  }
 
-  // 3. Crop-Specific Balanced Nutrition Advice (Without inventing chemical doses)
-  const cropName = crop || 'Paddy';
-  if (cropName.toLowerCase().includes('paddy') || cropName.toLowerCase().includes('rice')) {
+  // 3. Crop-Specific Balanced Nutrition & Fertilizer Schedule
+  if (normalizedCrop === 'Groundnut') {
     recommendations.push({
       recommendation_type: 'Balanced Nutrient Practice',
-      recommendation: 'For Paddy, split nitrogen application into 3 stages (basal, active tillering, and panicle initiation) rather than a single heavy application to avoid nitrogen loss and lodging. Use a leaf color chart (LCC) for real-time nitrogen need.',
-      source: 'General recommendation — soil test not available'
+      recommendation: 'Groundnut is a legume that fixes atmospheric nitrogen through root nodule symbiosis. Avoid heavy chemical nitrogen fertilizer. Prioritize Phosphorus (DAP/SSP @ 20 kg P2O5/acre) and Potassium (MOP @ 15 kg K2O/acre) at sowing. Apply Gypsum @ 200 kg/acre at flowering/pegging stage (40-45 DAS) for pod filling and kernel development.',
+      source: 'ICAR Directorate of Groundnut Research'
     });
-  } else if (cropName.toLowerCase().includes('wheat')) {
     recommendations.push({
-      recommendation_type: 'Balanced Nutrient Practice',
-      recommendation: 'For Wheat, ensure adequate phosphorus at sowing for vigorous root establishment. Avoid excessive early nitrogen which induces lodging. Consider soil testing to determine exact N-P-K requirement.',
-      source: 'General recommendation — soil test not available'
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: 'Phase 1 (Basal at sowing): 100% Phosphorus + 100% Potash + 20% Starter Nitrogen. Phase 2 (Flowering/Pegging 40-45 Days): Soil application of Gypsum @ 200 kg/acre placed near the root zone followed by light inter-cultivation.',
+      source: 'Groundnut Agronomy Standard Schedule'
     });
-  } else if (cropName.toLowerCase().includes('cotton')) {
+  } else if (normalizedCrop === 'Cotton') {
     recommendations.push({
       recommendation_type: 'Balanced Nutrient Practice',
-      recommendation: 'For Cotton, balance nitrogen with potassium during square formation and boll development. Over-fertilizing nitrogen produces excessive leaves that attract bollworms and sucking pests.',
-      source: 'General recommendation — soil test not available'
+      recommendation: 'Cotton requires balanced Nitrogen and high Potassium during square formation and boll development. Avoid excessive early nitrogen which promotes rank vegetative growth and attracts sucking pests (jassids, whiteflies). Supplement with foliar potassium nitrate (13:0:45 @ 10g/L) during peak boll bursting.',
+      source: 'ICAR Central Institute for Cotton Research'
     });
-  } else if (cropName.toLowerCase().includes('groundnut')) {
+    recommendations.push({
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: 'Phase 1 (Basal at sowing): 25% Nitrogen + 100% Phosphorus + 50% Potash. Phase 2 (Squaring 35-40 Days): 50% Nitrogen as top-dressed Neem-Coated Urea. Phase 3 (Peak Flowering & Boll Development 65-75 Days): Remaining 25% Nitrogen + 50% Potash.',
+      source: 'Cotton Agronomy Standard Schedule'
+    });
+  } else if (normalizedCrop === 'Wheat') {
     recommendations.push({
       recommendation_type: 'Balanced Nutrient Practice',
-      recommendation: 'As a legume, Groundnut fixes atmospheric nitrogen. Prioritize gypsum (calcium & sulphur source) application at flowering/pegging for bold pod filling rather than high nitrogen fertilizer.',
-      source: 'General recommendation — soil test not available'
+      recommendation: 'Wheat requires adequate basal phosphorus for crown root initiation (CRI). Avoid high nitrogen at early sowing to prevent lodging. Ensure Zinc Sulphate (ZnSO4 21% @ 10 kg/acre) is applied basally if soil is historically zinc-deficient.',
+      source: 'ICAR Indian Institute of Wheat and Barley Research'
+    });
+    recommendations.push({
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: 'Phase 1 (Basal at sowing): 50% Nitrogen + 100% Phosphorus + 100% Potash. Phase 2 (First Irrigation / CRI Stage 20-25 Days): 25% Nitrogen top-dressed. Phase 3 (Jointing / Late Tillering 45-50 Days): Remaining 25% Nitrogen.',
+      source: 'Wheat Agronomy Standard Schedule'
+    });
+  } else if (normalizedCrop === 'Maize') {
+    recommendations.push({
+      recommendation_type: 'Balanced Nutrient Practice',
+      recommendation: 'Maize is an exhaustive C4 feeder requiring high nitrogen and zinc. Apply Zinc Sulphate (ZnSO4 21% @ 10 kg/acre) at basal sowing to prevent "White Bud" physiological disorder. Avoid water stagnation at knee-high and tasseling stages.',
+      source: 'ICAR Indian Institute of Maize Research'
+    });
+    recommendations.push({
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: 'Phase 1 (Basal at sowing): 33% Nitrogen + 100% Phosphorus + 100% Potash + Zinc Sulphate. Phase 2 (Knee-High Stage 30-35 Days): 33% Nitrogen top-dressed. Phase 3 (Tasseling / Silking Stage 55-60 Days): Remaining 34% Nitrogen.',
+      source: 'Maize Agronomy Standard Schedule'
+    });
+  } else if (normalizedCrop === 'Paddy (Rice)') {
+    recommendations.push({
+      recommendation_type: 'Balanced Nutrient Practice',
+      recommendation: 'For Paddy, split nitrogen application across 3 critical physiological stages (basal, active tillering, and panicle initiation) to reduce volatilization and denitrification losses. Use a Leaf Color Chart (LCC) to calibrate real-time nitrogen demands.',
+      source: 'ICAR National Rice Research Institute'
+    });
+    recommendations.push({
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: 'Phase 1 (Basal at transplanting): 50% Nitrogen + 100% Phosphorus (DAP) + 50% Potash (MOP) + Zinc. Phase 2 (Active Tillering 20-25 Days): 25% Nitrogen as Neem-Coated Urea. Phase 3 (Panicle Initiation 50-55 Days): Remaining 25% Nitrogen + 50% Potash.',
+      source: 'Rice Agronomy Standard Schedule'
     });
   } else {
     recommendations.push({
       recommendation_type: 'Balanced Nutrient Practice',
-      recommendation: `Follow integrated plant nutrient management (IPNM) combining organic compost and balanced fertilizers. Avoid unnecessary fertilizer application without testing.`,
+      recommendation: `For ${normalizedCrop}, follow integrated plant nutrient management (IPNM) combining organic compost and split fertilizer doses based on crop growth stages.`,
       source: 'General recommendation — soil test not available'
+    });
+    recommendations.push({
+      recommendation_type: 'Targeted Split Application Timing',
+      recommendation: `Phase 1 (Basal): 50% Nitrogen + 100% Phosphorus + 50% Potash. Phase 2 (Vegetative 30-35 Days): 25% Nitrogen top-dressed. Phase 3 (Flowering/Fruiting): Remaining 25% Nitrogen + 50% Potash.`,
+      source: 'Field Crop Agronomy General Schedule'
     });
   }
 
-  // 4. Water & Irrigation Optimization
+  // 4. Organic Matter Management & Bio-Inoculants
+  recommendations.push({
+    recommendation_type: 'Organic Matter Management',
+    recommendation: `Incorporate 4–6 tonnes/acre of well-decomposed farmyard manure (FYM) or 2 tonnes/acre of vermicompost 2–3 weeks before sowing ${normalizedCrop}. Inoculate seeds with species-specific bio-fertilizer (${normalizedCrop === 'Groundnut' ? 'Rhizobium + PSB' : 'Azospirillum / Azotobacter + PSB'}) @ 200g per 10kg seed.`,
+    source: 'National Organic Farming Advisory'
+  });
+
+  // 5. Water & Irrigation Optimization
   if (waterAvailability === 'Low' || irrigation === 'Rainfed') {
     recommendations.push({
       recommendation_type: 'Water & Irrigation Advisory',
-      recommendation: 'Under rainfed or low water conditions, prioritize moisture-conservation techniques: inter-row mulching, life-saving irrigation at critical crop growth stages, and drought-tolerant seed varieties.',
+      recommendation: `Under rainfed or restricted water conditions for ${normalizedCrop}, prioritize moisture conservation: inter-row dust mulching, life-saving irrigation at critical moisture-sensitive stages, and drought-tolerant seed varieties.`,
       source: 'ICAR Central Research Institute for Dryland Agriculture (CRIDA)'
     });
-  } else if (waterAvailability === 'High' && (irrigation === 'Canal' || irrigation === 'Borewell')) {
+  } else {
     recommendations.push({
       recommendation_type: 'Water & Irrigation Advisory',
-      recommendation: 'With high water availability, avoid over-irrigation. Excessive standing water leaches mobile nutrients (nitrates and sulphur) into groundwater and creates anaerobic root diseases.',
+      recommendation: `With available irrigation for ${normalizedCrop}, maintain controlled moisture intervals rather than prolonged continuous flooding (except puddled paddy). Excessive standing water leaches mobile nitrogen and creates root-zone hypoxia.`,
       source: 'Water Technology Centre, IARI'
     });
   }
 
-  // 5. Crop Rotation & Previous Crop History
-  if (previousCrop && previousCrop !== 'None' && previousCrop !== crop) {
-    recommendations.push({
-      recommendation_type: 'Crop Rotation Benefit',
-      recommendation: `Rotating ${crop} after ${previousCrop} breaks pest and weed cycles. If the previous crop was a legume or pulse, nitrogen residue in root nodules provides natural basal fertility.`,
-      source: 'National Agronomy Rotation Guidelines'
-    });
-  }
-
-  // 6. Problem-Specific Advisory
-  if (cropProblems === 'Yellowing') {
-    recommendations.push({
-      recommendation_type: 'Problem Advisory',
-      recommendation: 'Yellowing of leaves can result from nitrogen deficiency, sulphur deficiency, or iron chlorosis in high pH soils. Conduct a Soil Health Card test to identify the exact cause rather than spraying random fertilizers.',
-      source: 'Certified Kisan Advisory'
-    });
-  } else if (cropProblems === 'Poor growth' || cropProblems === 'Low yield') {
-    recommendations.push({
-      recommendation_type: 'Problem Advisory',
-      recommendation: 'Repeated poor growth indicates possible subsoil compaction, micronutrient deficiency (like Zinc), or salinity/alkalinity stress. A laboratory soil test is strongly recommended for diagnostic accuracy.',
-      source: 'Soil Testing Lab Guidance'
-    });
-  }
-
-  // 7. Organic Input Quality Warning
+  // 6. Scientific Limitation & Laboratory Testing Notice
   recommendations.push({
-    recommendation_type: 'Organic Input Quality Advisory',
-    recommendation: 'Use only quality-assured organic inputs (certified vermicompost or well-decomposed farmyard manure) because some organic waste materials from untreated municipal sources can themselves contain chemical contaminants or weed seeds.',
-    source: 'Kisan Organic Safety Guidelines'
+    recommendation_type: 'Scientific Limitation Notice',
+    recommendation: 'This advisory is generated from visual soil texture estimation and crop agronomic profiles (Level 1). Precise chemical nutrient values (pH, Available N, P2O5, K2O, and micronutrients) cannot be measured without a certified Soil Health Card laboratory test. Submit soil samples to your local Krishi Vigyan Kendra (KVK) for exact fertilizer dose calibration.',
+    source: 'ICAR Soil Testing Protocol Standards'
   });
 
   return recommendations;

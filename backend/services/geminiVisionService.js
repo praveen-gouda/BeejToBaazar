@@ -1,13 +1,15 @@
 import { randomUUID } from 'node:crypto';
+import { getGeminiApiKey, getGeminiCandidateModels } from './geminiConfig.js';
 
-const DEFAULT_VISION_MODEL = 'gemini-2.5-flash-lite';
+const DEFAULT_VISION_MODEL = 'gemini-flash-lite-latest';
 const FALLBACK_VISION_MODELS = [
-  'gemini-2.5-flash-lite',
   'gemini-flash-lite-latest',
+  'gemini-2.5-flash',
+  'gemini-flash-latest',
+  'gemini-2.5-pro',
   'gemini-3.5-flash-lite',
   'gemini-3.5-flash',
-  'gemini-3.8-flash',
-  'gemini-flash-latest'
+  'gemini-3.8-flash'
 ];
 const SUPPORTED_IMAGE_MODELS = new Set([DEFAULT_VISION_MODEL, ...FALLBACK_VISION_MODELS]);
 const REQUEST_TIMEOUT_MS = 50_000;
@@ -91,17 +93,11 @@ function createVisionError(statusCode, status, message) {
 }
 
 function getApiKey() {
-  return process.env.GEMINI_API_KEY;
+  return getGeminiApiKey();
 }
 
 function getCandidateModels() {
-  const configuredModel = process.env.GEMINI_MODEL?.trim();
-  const models = [
-    ...(configuredModel && SUPPORTED_IMAGE_MODELS.has(configuredModel) ? [configuredModel] : []),
-    DEFAULT_VISION_MODEL,
-    ...FALLBACK_VISION_MODELS
-  ];
-  return Array.from(new Set(models));
+  return getGeminiCandidateModels(DEFAULT_VISION_MODEL);
 }
 
 export function getVisionModelName() {
@@ -224,8 +220,15 @@ async function requestPlantAnalysis({ image, filename, scanId, context = {} }) {
         );
       }
 
-      // If model not found (404), rate limited (429), overloaded (503), or server error, try next candidate model
-      if (status === 404 || status === 429 || status === 503 || status === 500 || status === 502) {
+      // If rate limited (429), set specific error
+      if (status === 429) {
+        console.warn(`[AI Doctor ${requestId}] Model ${model} returned HTTP 429 rate limit. Trying next candidate model...`);
+        lastError = createVisionError(429, 'VISION_AI_RATE_LIMITED', 'The Gemini Vision service is currently rate limited.');
+        continue;
+      }
+
+      // If model not found (404), overloaded (503), or server error, try next candidate model
+      if (status === 404 || status === 503 || status === 500 || status === 502) {
         console.warn(`[AI Doctor ${requestId}] Model ${model} returned HTTP ${status}. Trying next candidate model...`);
         lastError = createVisionError(502, 'VISION_AI_SERVICE_BUSY', `Gemini model ${model} unavailable (HTTP ${status}).`);
         continue;

@@ -171,7 +171,8 @@ async function runTests() {
   // TEST SUITE 4: Gemini Vision Model Integrity & Roboflow Removal
   console.log('\n--- TEST SUITE 4: GEMINI VISION INTEGRITY & ROBOFLOW REMOVAL ---');
   test('Roboflow is completely removed from backend services', async () => {
-    const aiServiceCode = await import('fs').then(fs => fs.readFileSync('backend/services/aiService.js', 'utf8'));
+    const aiServicePath = new URL('../services/aiService.js', import.meta.url);
+    const aiServiceCode = await import('fs').then(fs => fs.readFileSync(aiServicePath, 'utf8'));
     assert(!aiServiceCode.includes('ROBOFLOW_API_KEY'), 'No ROBOFLOW_API_KEY in aiService');
     assert(!aiServiceCode.includes('requestRoboflowPrediction'), 'No requestRoboflowPrediction in aiService');
     assert(!aiServiceCode.includes('DEFAULT_ROBOFLOW_WORKFLOW_ID'), 'No DEFAULT_ROBOFLOW_WORKFLOW_ID in aiService');
