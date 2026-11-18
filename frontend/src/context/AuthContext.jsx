@@ -126,6 +126,11 @@ export function AuthProvider({ children }) {
     showToast(`Added ${product.name} to Kisan Cart!`, 'success');
   };
 
+  const removeFromCart = (productId) => {
+    setCart(prev => prev.filter(item => item.id !== productId));
+    showToast('Item removed from cart.', 'info');
+  };
+
   // Cart Drawer Visibility State
   const [isCartOpen, setIsCartOpen] = useState(false);
   const openCart = () => setIsCartOpen(true);
@@ -133,18 +138,28 @@ export function AuthProvider({ children }) {
 
   // Cart Quantity Helper
   const updateQuantity = (productId, delta) => {
-    setCart(prev =>
-      prev
+    setCart(prev => {
+      let removedName = null;
+      const updated = prev
         .map(item => {
           if (item.id === productId) {
             const currentQty = Number(item.quantity) || 1;
             const newQty = currentQty + delta;
-            return newQty > 0 ? { ...item, quantity: newQty } : null;
+            if (newQty <= 0) {
+              removedName = item.name;
+              return null;
+            }
+            return { ...item, quantity: newQty };
           }
           return item;
         })
-        .filter(Boolean)
-    );
+        .filter(Boolean);
+
+      if (removedName) {
+        showToast(`Removed ${removedName} from cart.`, 'info');
+      }
+      return updated;
+    });
   };
 
   const clearCart = () => {
