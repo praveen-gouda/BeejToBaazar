@@ -1,8 +1,15 @@
 import crypto from 'node:crypto';
 
+function cleanEnv(val) {
+  if (!val) return '';
+  return val.trim().replace(/^["']|["']$/g, '');
+}
+
 function getRedisConfig() {
-  const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/+$/, '');
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const rawUrl = cleanEnv(process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL);
+  const rawToken = cleanEnv(process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN);
+  const url = rawUrl ? rawUrl.replace(/\/+$/, '') : '';
+  const token = rawToken;
   return { url, token };
 }
 
