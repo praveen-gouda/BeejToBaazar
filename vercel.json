@@ -5,7 +5,7 @@
   "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/api", "destination": "/api" },
     { "source": "/images/(.*)", "destination": "/images/$1" },
     { "source": "/((?!api(?:/|$)|images/).*)", "destination": "/" }
