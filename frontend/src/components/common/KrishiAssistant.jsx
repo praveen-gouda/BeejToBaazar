@@ -248,19 +248,32 @@ export default function KrishiAssistant({ isCartOpen: propCartOpen } = {}) {
     <>
       {/* Floating Action Trigger Button (Bottom Right) - hidden when cart drawer is active */}
       {!isOpen && !cartActive && (
-        <button
-          onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 xl:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-agri-700 via-agri-600 to-emerald-600 text-white font-bold text-xs sm:text-sm shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 border-2 border-white/60 select-none group"
-          aria-label="Open AI Krishi Assistant"
-        >
-          <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:rotate-12 transition-transform">
-            <Bot className="w-4 h-4 text-white" />
+        <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] md:bottom-6 md:right-6 z-40 group">
+          <button
+            onClick={() => setIsOpen(true)}
+            className="w-12 h-12 md:w-[52px] md:h-[52px] rounded-full bg-gradient-to-tr from-agri-700 via-agri-600 to-emerald-600 text-white shadow-lg hover:shadow-xl shadow-agri-900/30 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center border-2 border-white/80 select-none focus:outline-none focus:ring-2 focus:ring-agri-400 focus:ring-offset-2 relative"
+            aria-label="AI Krishi Assistant"
+            title="AI Krishi Assistant"
+          >
+            <Bot className="w-6 h-6 text-white transition-transform duration-300 group-hover:scale-110" />
+            
+            {/* Subtle active status indicator dot */}
+            <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white animate-pulse" />
+          </button>
+
+          {/* Desktop Hover Tooltip */}
+          <div
+            role="tooltip"
+            className="hidden md:flex pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3 items-center opacity-0 group-hover:opacity-100 transition-all duration-200 translate-x-1 group-hover:translate-x-0"
+          >
+            <div className="bg-slate-900/95 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xl whitespace-nowrap border border-white/10 flex items-center gap-1.5">
+              <span>AI Krishi Assistant</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            </div>
+            {/* Tooltip arrow */}
+            <div className="w-0 h-0 border-y-4 border-y-transparent border-l-4 border-l-slate-900/95 ml-[-1px]" />
           </div>
-          <span className="font-display tracking-wide font-extrabold flex items-center gap-1.5">
-            <span>{assistantLang === 'kn' ? 'ಕೃಷಿ ಮಿತ್ರ AI' : assistantLang === 'hi' ? 'कृषि मित्र AI' : 'AI Krishi Assistant'}</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
-          </span>
-        </button>
+        </div>
       )}
 
       {/* Main Chat Drawer / Window - auto-dismissed if cart opens */}
