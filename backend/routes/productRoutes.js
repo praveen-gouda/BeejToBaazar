@@ -1,6 +1,7 @@
 import express from 'express';
 import { products } from '../database/data.js';
 import { getPublishedFertilizers } from '../database/contentStore.js';
+import { createPaymentSession, ordersStore } from '../services/paymentService.js';
 
 const router = express.Router();
 let orders = [];
@@ -78,8 +79,8 @@ router.get('/:id', (req, res) => {
   res.json({ success: true, product });
 });
 
-// Place order simulation
-router.post('/checkout', (req, res) => {
+// Place order & payment checkout
+router.post('/checkout', async (req, res) => {
   try {
     const { items, deliveryAddress, farmerName, farmerPhone, paymentMethod } = req.body;
 
@@ -87,26 +88,44 @@ router.post('/checkout', (req, res) => {
       return res.status(400).json({ success: false, message: 'Cart items and contact details are required.' });
     }
 
-    const totalAmount = items.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+    const totalAmount = items.reduce((sum, item) => sum + (Number(item.price) * (Number(item.quantity) || 1)), 0);
+    const orderId = `ORD-KISAN-${Date.now()}`;
+    const selectedMethod = paymentMethod || 'UPI Apps / Razorpay';
+    const isOnlinePayment = /upi|razorpay|card|online/i.test(selectedMethod);
+
+    let paymentSession = null;
+    if (isOnlinePayment) {
+      paymentSession = await createPaymentSession({
+        orderId,
+        amount: totalAmount,
+        farmerName,
+        farmerPhone,
+        deliveryAddress,
+        items
+      });
+    }
 
     const newOrder = {
-      orderId: `ORD-KISAN-${Date.now()}`,
+      orderId,
       items,
       totalAmount,
       deliveryAddress: deliveryAddress || 'Village Farm Gate Delivery',
       farmerName: farmerName || 'Kisan',
       farmerPhone,
-      paymentMethod: paymentMethod || 'Cash on Delivery (Kisan COD)',
-      orderStatus: 'Confirmed - Dispatching within 24 Hours',
+      paymentMethod: selectedMethod,
+      paymentStatus: isOnlinePayment ? 'PENDING_PAYMENT' : 'CASH_ON_DELIVERY',
+      orderStatus: isOnlinePayment ? 'Awaiting Payment' : 'Confirmed - Dispatching within 24 Hours',
       orderDate: new Date().toISOString()
     };
 
     orders.push(newOrder);
+    ordersStore.set(orderId, newOrder);
 
     res.status(201).json({
       success: true,
-      message: 'Order placed successfully! Delivery tracking details sent via SMS.',
-      order: newOrder
+      message: isOnlinePayment ? 'Order initiated. Please complete payment.' : 'Order placed successfully! Delivery tracking details sent via SMS.',
+      order: newOrder,
+      paymentSession
     });
   } catch (error) {
     console.error('Checkout error:', error);

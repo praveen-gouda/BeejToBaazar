@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
-import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, Truck, CreditCard } from 'lucide-react';
+import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, Truck, CreditCard, Smartphone } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { placeOrder } from '../../api/client';
+import UpiPaymentModal from './UpiPaymentModal';
 
 export default function CartDrawer({ isOpen, onClose }) {
   const { cart, removeFromCart, updateQuantity, clearCart, cartTotal, user, showToast } = useAuth();
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState(user?.location || 'Village Post, District Mandi Center');
-  const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery (Kisan COD)');
+  const [paymentMethod, setPaymentMethod] = useState('Razorpay & UPI Apps (GPay, PhonePe, Paytm, QR)');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState(null);
+  const [paymentSession, setPaymentSession] = useState(null);
+  const [pendingOrder, setPendingOrder] = useState(null);
 
   if (!isOpen) return null;
 
@@ -28,15 +31,30 @@ export default function CartDrawer({ isOpen, onClose }) {
       });
 
       if (response.success) {
-        setOrderSuccess(response.order);
-        clearCart();
-        showToast('Order confirmed! Kisan Delivery dispatching.', 'success');
+        if (response.paymentSession) {
+          // Open UPI & Razorpay modal
+          setPaymentSession(response.paymentSession);
+          setPendingOrder(response.order);
+        } else {
+          // COD or instant confirmation
+          setOrderSuccess(response.order);
+          clearCart();
+          showToast('Order confirmed! Kisan Delivery dispatching.', 'success');
+        }
       }
     } catch (error) {
       showToast('Order failed. Please try again.', 'warning');
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handlePaymentSuccess = (confirmedOrder) => {
+    setOrderSuccess(confirmedOrder);
+    setPaymentSession(null);
+    setPendingOrder(null);
+    clearCart();
+    showToast('Payment received! Fertilizer order confirmed.', 'success');
   };
 
   return (
@@ -134,27 +152,49 @@ export default function CartDrawer({ isOpen, onClose }) {
                   <label className="text-xs font-semibold text-slate-700">Payment Method</label>
                   <div className="space-y-2">
                     {[
-                      { id: 'cod', label: 'Cash on Delivery (Kisan COD)', icon: Truck, note: 'Pay cash when products arrive at farm' },
-                      { id: 'kcc', label: 'Kisan Credit Card / UPI', icon: CreditCard, note: 'Pay via RuPay KCC or UPI app' }
+                      { 
+                        id: 'upi', 
+                        label: 'Razorpay & UPI Apps (GPay, PhonePe, Paytm, QR)', 
+                        icon: Smartphone, 
+                        note: 'Fast, secure UPI checkout via GPay, PhonePe, Paytm, BHIM, QR or Razorpay',
+                        recommended: true
+                      },
+                      { 
+                        id: 'cod', 
+                        label: 'Cash on Delivery (Kisan COD)', 
+                        icon: Truck, 
+                        note: 'Pay cash when fertilizers arrive at your farm' 
+                      }
                     ].map(pm => (
                       <label
                         key={pm.id}
-                        className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
-                          paymentMethod.includes(pm.id.toUpperCase()) || paymentMethod.includes('Cash') && pm.id === 'cod'
-                            ? 'border-agri-500 bg-agri-50/50'
+                        className={`flex items-start gap-3 p-3 rounded-2xl border cursor-pointer transition relative ${
+                          (pm.id === 'upi' && (paymentMethod.includes('UPI') || paymentMethod.includes('Razorpay'))) ||
+                          (pm.id === 'cod' && paymentMethod.includes('Cash'))
+                            ? 'border-agri-600 bg-agri-50/70 ring-1 ring-agri-600/30'
                             : 'border-slate-200 hover:bg-slate-50'
                         }`}
                       >
                         <input
                           type="radio"
                           name="payment"
-                          checked={paymentMethod.includes(pm.id.toUpperCase()) || (paymentMethod.includes('Cash') && pm.id === 'cod')}
+                          checked={
+                            (pm.id === 'upi' && (paymentMethod.includes('UPI') || paymentMethod.includes('Razorpay'))) ||
+                            (pm.id === 'cod' && paymentMethod.includes('Cash'))
+                          }
                           onChange={() => setPaymentMethod(pm.label)}
                           className="mt-1 text-agri-600 focus:ring-agri-500"
                         />
-                        <div>
-                          <p className="text-xs font-bold text-slate-900">{pm.label}</p>
-                          <p className="text-[11px] text-slate-500">{pm.note}</p>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-xs font-bold text-slate-900">{pm.label}</p>
+                            {pm.recommended && (
+                              <span className="text-[10px] font-extrabold px-2 py-0.2 rounded-full bg-emerald-500 text-white uppercase tracking-wider">
+                                Instant
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-slate-500 mt-0.5">{pm.note}</p>
                         </div>
                       </label>
                     ))}
@@ -274,6 +314,17 @@ export default function CartDrawer({ isOpen, onClose }) {
           )}
         </div>
       </div>
+
+      {/* UPI & Razorpay Payment Modal */}
+      {paymentSession && (
+        <UpiPaymentModal
+          isOpen={Boolean(paymentSession)}
+          onClose={() => setPaymentSession(null)}
+          session={paymentSession}
+          order={pendingOrder}
+          onPaymentSuccess={handlePaymentSuccess}
+        />
+      )}
     </div>
   );
 }

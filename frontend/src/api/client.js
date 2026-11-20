@@ -247,6 +247,29 @@ export async function placeOrder(orderData) {
   });
 }
 
+// Payment & Razorpay/UPI API (Integrated with YouPI-PG & Razorpay)
+export async function getPaymentConfig() {
+  return fetchApi('/payment/config');
+}
+
+export async function createPaymentOrder(orderData) {
+  return fetchApi('/payment/create-order', {
+    method: 'POST',
+    body: JSON.stringify(orderData)
+  });
+}
+
+export async function verifyPayment(verificationData) {
+  return fetchApi('/payment/verify', {
+    method: 'POST',
+    body: JSON.stringify(verificationData)
+  });
+}
+
+export async function getOrderStatus(orderId) {
+  return fetchApi(`/payment/order/${orderId}`);
+}
+
 // Knowledge & Videos API
 export async function getKnowledgeArticles(params = {}) {
   const query = new URLSearchParams(params).toString();
