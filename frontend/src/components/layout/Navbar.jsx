@@ -272,7 +272,7 @@ export default function Navbar({ onOpenCart }) {
               </button>
 
               {navMoreOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 animate-fadeIn">
+                <div className="absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2rem))] w-72 min-w-[18rem] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 animate-fadeIn">
                   <div className="px-3.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     {t('navMore') || 'More Agricultural Tools'}
                   </div>
@@ -282,20 +282,20 @@ export default function Navbar({ onOpenCart }) {
                       <button
                         key={item.id}
                         onClick={() => handleNavClick(item.id)}
-                        className={`w-full text-left px-3.5 py-2.5 text-xs flex items-center gap-3 transition ${
+                        className={`w-full text-left px-3.5 py-2.5 text-xs flex items-start gap-3 transition ${
                           active
                             ? 'bg-agri-50 text-agri-700 font-bold border-l-3 border-agri-600'
                             : 'text-slate-700 hover:bg-slate-50'
                         }`}
                       >
-                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                           active ? 'bg-agri-100 text-agri-700' : 'bg-slate-100 text-slate-500'
                         }`}>
                           <item.icon className="w-3.5 h-3.5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-slate-900 truncate leading-snug">{item.label}</p>
-                          <p className="text-[10px] text-slate-400 truncate leading-snug">{item.desc}</p>
+                          <p className="font-semibold text-slate-900 leading-snug">{item.label}</p>
+                          <p className="text-[10px] text-slate-400 leading-snug">{item.desc}</p>
                         </div>
                       </button>
                     );
