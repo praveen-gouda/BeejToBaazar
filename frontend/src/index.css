@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* --------------------------------------------------------------------------
-   BRAND FONT IDENTITY: Bricolage Grotesque Brand
+   PRIMARY FONT: Bricolage Grotesque Brand
    Authentic Local Condensed Font Family (Weights: 400, 500, 600, 700, 800)
    -------------------------------------------------------------------------- */
 @font-face {
@@ -94,17 +94,19 @@
 }
 
 :root {
-  --font-brand: "Bricolage Grotesque Brand", "Bricolage Grotesque", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-primary: "Bricolage Grotesque Brand", "Bricolage Grotesque", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-secondary: "Inter", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-brand: var(--font-primary);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
   }
 
   body {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
     font-weight: 400;
     font-size: 16px;
     line-height: 1.6;
@@ -115,12 +117,22 @@
   }
 
   /* --------------------------------------------------------------------------
-     HEADINGS: H1, H2, H3, H4, H5, H6 (Weight 800)
-     Letter spacing: 0 to 0.005em for H1/H2, 0 to 0.01em for H3/H4
+     PRIMARY FONT: Bricolage Grotesque Brand (Headings, Titles, Brand)
+     Letter spacing: 0.005em to 0.01em (strictly non-negative to eliminate collision)
      Line height: 1.15 to 1.2
      -------------------------------------------------------------------------- */
+  h1, h2, h3, h4, h5, h6,
+  .font-display,
+  .font-heading,
+  .heading-bricolage {
+    font-family: var(--font-primary);
+    line-height: 1.15;
+    letter-spacing: 0.005em;
+  }
+
+  /* H1: Bricolage Grotesque, 800, 40px (30px mobile -> 40px desktop) */
   h1 {
-    font-family: var(--font-brand);
+    font-family: var(--font-primary);
     font-weight: 800;
     font-size: 1.875rem; /* 30px */
     letter-spacing: 0.005em;
@@ -132,9 +144,10 @@
     }
   }
 
+  /* Homepage hero: Bricolage Grotesque, 800, 56px */
   .hero-headline,
   .hero-heading {
-    font-family: var(--font-brand);
+    font-family: var(--font-primary);
     font-weight: 800;
     font-size: 2.25rem; /* 36px */
     letter-spacing: 0.005em;
@@ -153,10 +166,11 @@
     }
   }
 
+  /* H2: Bricolage Grotesque, 800, 32px */
   h2,
   .section-heading,
   .section-title {
-    font-family: var(--font-brand);
+    font-family: var(--font-primary);
     font-weight: 800;
     font-size: 1.5rem; /* 24px */
     letter-spacing: 0.005em;
@@ -170,9 +184,10 @@
     }
   }
 
+  /* H3: Bricolage Grotesque, 700-800, 24px */
   h3,
   .dashboard-heading {
-    font-family: var(--font-brand);
+    font-family: var(--font-primary);
     font-weight: 800;
     font-size: 1.25rem; /* 20px */
     letter-spacing: 0.01em;
@@ -185,107 +200,144 @@
     }
   }
 
+  /* Product titles & Card Headings: Bricolage Grotesque, 700-800 */
+  .product-title,
+  .product-name {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 1.125rem; /* 18px */
+    letter-spacing: 0.005em;
+    line-height: 1.25;
+  }
+  @media (min-width: 768px) {
+    .product-title,
+    .product-name {
+      font-size: 1.25rem; /* 20px */
+    }
+  }
+
   h4, h5, h6,
   .card-heading,
   .card-title,
   .modal-title,
   .dialog-title {
-    font-family: var(--font-brand);
-    font-weight: 800;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 1rem; /* 16px */
     letter-spacing: 0.01em;
-    line-height: 1.2;
-  }
-
-  /* Product titles: Weight 800 */
-  .product-title,
-  .product-name {
-    font-family: var(--font-brand);
-    font-weight: 800;
-    letter-spacing: 0.005em;
     line-height: 1.25;
   }
+  @media (min-width: 768px) {
+    h4,
+    .card-heading,
+    .card-title,
+    .modal-title,
+    .dialog-title {
+      font-size: 1.125rem; /* 18px */
+    }
+  }
 
-  /* Navigation & Menus: Weight 800, Letter spacing 0.01em */
+  /* -------------------------------------------------------------------------
+     SECONDARY FONT: Inter (Navigation, Body, Buttons, Prices, Labels, Tables)
+     ------------------------------------------------------------------------- */
+  /* Navigation & Menus: Inter, 600, 15px */
   nav,
   .nav-item,
   .nav-link,
   nav a,
   nav button {
-    font-family: var(--font-brand);
-    font-weight: 800;
+    font-family: var(--font-secondary);
+    font-weight: 600;
+    font-size: 15px;
     letter-spacing: 0.01em;
   }
 
-  /* Buttons: Weight 800, Letter spacing 0.02em */
-  button,
-  .btn,
-  [role="button"] {
-    font-family: var(--font-brand);
-    font-weight: 800;
-    letter-spacing: 0.02em;
-  }
-
-  /* Badges & Pills: Weight 800, Letter spacing 0.02em */
-  .badge,
-  .pill,
-  [data-badge] {
-    font-family: var(--font-brand);
-    font-weight: 800;
-    letter-spacing: 0.02em;
-  }
-
-  /* Paragraphs & Descriptions: Genuine Regular 400, Letter spacing 0 to 0.01em, Line height 1.5–1.6 */
+  /* Body text: Inter, 400, 16px | Line height: 1.6 */
   p,
   .prose p,
   article p,
   .body-text {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
     font-weight: 400;
     font-size: 16px;
     line-height: 1.6;
     letter-spacing: 0.005em;
   }
 
+  /* Small descriptions: Inter, 400, 14px */
   small,
   .text-sm,
   .small-desc,
   .product-description,
   .muted-desc {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
     font-weight: 400;
     font-size: 14px;
     line-height: 1.55;
     letter-spacing: 0.005em;
   }
 
-  /* Forms and Inputs: Genuine Regular 400 */
+  /* Buttons: Inter, 600, 14–16px */
+  button,
+  .btn,
+  [role="button"] {
+    font-family: var(--font-secondary);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Prices: Inter, 700, 20px */
+  .price,
+  .price-tag,
+  .product-price,
+  .mandi-price {
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.005em;
+  }
+
+  /* Badges & Pills: Inter, 700 */
+  .badge,
+  .pill,
+  [data-badge] {
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* Forms and Inputs: Inter, 400 */
   input,
   textarea,
   select {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
     font-weight: 400;
+    font-size: 15px;
     letter-spacing: 0.005em;
   }
 
   label,
   .form-label {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
     font-weight: 500;
+    font-size: 14px;
     letter-spacing: 0.005em;
   }
 
-  /* Tables: Headers 800, Cells 400 */
+  /* Tables: Inter (Headers 600, Cells 400) */
   table {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
   }
   th {
-    font-family: var(--font-brand);
-    font-weight: 800;
+    font-family: var(--font-secondary);
+    font-weight: 600;
+    font-size: 14px;
     letter-spacing: 0.01em;
   }
   td {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
     font-weight: 400;
+    font-size: 14px;
     letter-spacing: 0.005em;
   }
 
@@ -295,14 +347,14 @@
   .tooltip,
   .toast,
   .notification {
-    font-family: var(--font-brand);
+    font-family: var(--font-secondary);
   }
 
-  /* Display & Heading Helper Classes */
+  /* Heading Helper Classes */
   .font-display,
   .font-heading,
   .heading-bricolage {
-    font-family: var(--font-brand);
+    font-family: var(--font-primary);
   }
 }
 

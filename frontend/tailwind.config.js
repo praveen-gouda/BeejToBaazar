@@ -46,12 +46,13 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
-        brand: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+        secondary: ['Inter', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+        inter: ['Inter', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', '-apple-system', 'sans-serif'],
+        primary: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
         display: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
         heading: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
-        primary: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
-        secondary: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+        brand: ['"Bricolage Grotesque Brand"', '"Bricolage Grotesque"', '"Noto Sans Kannada"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'hero': ['3.5rem', { lineHeight: '1.15', letterSpacing: '0.005em', fontWeight: '800' }], // 56px
@@ -59,14 +60,14 @@ export default {
         'h2': ['2rem', { lineHeight: '1.15', letterSpacing: '0.005em', fontWeight: '800' }],     // 32px
         'h3': ['1.5rem', { lineHeight: '1.2', letterSpacing: '0.01em', fontWeight: '800' }],      // 24px
         'product-title': ['1.25rem', { lineHeight: '1.25', letterSpacing: '0.005em', fontWeight: '800' }], // 20px
-        'card-heading': ['1.125rem', { lineHeight: '1.2', letterSpacing: '0.01em', fontWeight: '800' }],  // 18px
-        'nav': ['0.9375rem', { lineHeight: '1.5', letterSpacing: '0.01em', fontWeight: '800' }],         // 15px
+        'card-heading': ['1.125rem', { lineHeight: '1.25', letterSpacing: '0.01em', fontWeight: '700' }],  // 18px
+        'nav': ['0.9375rem', { lineHeight: '1.5', letterSpacing: '0.01em', fontWeight: '600' }],         // 15px
         'body': ['1rem', { lineHeight: '1.6', letterSpacing: '0.005em', fontWeight: '400' }],             // 16px
         'small-desc': ['0.875rem', { lineHeight: '1.55', letterSpacing: '0.005em', fontWeight: '400' }],    // 14px
-        'btn': ['0.9375rem', { lineHeight: '1.5', letterSpacing: '0.02em', fontWeight: '800' }],           // 15px
-        'price': ['1.25rem', { lineHeight: '1.2', letterSpacing: '0.005em', fontWeight: '800' }],         // 20px
+        'btn': ['0.9375rem', { lineHeight: '1.5', letterSpacing: '0.02em', fontWeight: '600' }],           // 15px
+        'price': ['1.25rem', { lineHeight: '1.2', letterSpacing: '0.005em', fontWeight: '700' }],         // 20px
         'label': ['0.875rem', { lineHeight: '1.4', letterSpacing: '0.005em', fontWeight: '500' }],        // 14px
-        'badge': ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.02em', fontWeight: '800' }],          // 12px
+        'badge': ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.02em', fontWeight: '700' }],          // 12px
       },
       letterSpacing: {
         tighter: '0',
