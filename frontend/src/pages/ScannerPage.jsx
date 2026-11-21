@@ -575,7 +575,7 @@ export default function ScannerPage() {
             <Sparkles className="w-3.5 h-3.5 text-agri-600" />
             <span>BeejToBaazar AI Crop Doctor & Prescription Studio</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 font-display tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 font-display tracking-[0.005em] leading-[1.15]">
             {t('scanner.title')}
           </h1>
           <p className="text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed mt-1 max-w-2xl">

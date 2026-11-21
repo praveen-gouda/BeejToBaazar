@@ -151,7 +151,7 @@ export default function LandingPage() {
               </div>
 
               {/* Main Headline */}
-              <h1 className="hero-headline text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-slate-950 tracking-[-0.03em] leading-[1.1] font-display">
+              <h1 className="hero-headline text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-slate-950 tracking-[0.005em] leading-[1.15] font-display">
                 From Seed To Market, <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-agri-700 via-agri-600 to-emerald-500">
                   Everything a Kisan Needs.
