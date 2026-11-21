@@ -3,6 +3,7 @@ import {
   getPaymentConfig,
   createPaymentSession,
   verifyPaymentTransaction,
+  handleRazorpayWebhook,
   ordersStore
 } from '../services/paymentService.js';
 
@@ -10,7 +11,7 @@ const router = express.Router();
 
 /**
  * GET /api/payment/config
- * Retrieves public payment settings (Merchant UPI VPA, Razorpay Key, supported apps)
+ * Retrieves public payment settings (Merchant UPI VPA, Razorpay Key, supported apps, and status note)
  */
 router.get('/config', (req, res) => {
   try {
@@ -62,6 +63,7 @@ router.post('/create-order', async (req, res) => {
 /**
  * POST /api/payment/verify
  * Verifies Razorpay payment signature or user-submitted UPI UTR reference
+ * Enforces rule: UTR submissions are UNDER_VERIFICATION, not marked PAID.
  */
 router.post('/verify', (req, res) => {
   try {
@@ -88,6 +90,39 @@ router.post('/verify', (req, res) => {
   } catch (error) {
     console.error('[Payment API] Verify error:', error);
     res.status(500).json({ success: false, message: 'Payment verification failed.' });
+  }
+});
+
+/**
+ * POST /api/payment/webhook
+ * Razorpay webhook handler for real-time payment confirmation events
+ */
+router.post('/webhook', (req, res) => {
+  try {
+    const signature = req.headers['x-razorpay-signature'];
+    const rawBody = req.rawBody || JSON.stringify(req.body);
+    const event = req.body?.event;
+    const payload = req.body?.payload;
+
+    if (!signature) {
+      return res.status(400).json({ success: false, message: 'Missing X-Razorpay-Signature header' });
+    }
+
+    const result = handleRazorpayWebhook({
+      rawBody,
+      signature,
+      event,
+      payload
+    });
+
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+
+    res.json(result);
+  } catch (error) {
+    console.error('[Payment API] Webhook error:', error);
+    res.status(500).json({ success: false, message: 'Webhook processing failed.' });
   }
 });
 

@@ -3,6 +3,7 @@ import { analyzePlantImage, getVisionModelName } from './geminiVisionService.js'
 import { preprocessPlantImage } from './plantImageService.js';
 import { generateAgronomicPrescription } from './agronomyPrescriptionService.js';
 import { generateIntelligentRecommendations } from './cropRecommendationEngine.js';
+import { getStructuredDiseaseDescription } from './diseaseDescriptionService.js';
 import { askKrishiAssistant } from './krishiAssistantService.js';
 import { 
   getRecommendedProductsForCropOrDisease, 
@@ -382,6 +383,18 @@ export async function diagnoseCropDisease({
   diagnosis.growthStage = growthStage || 'Vegetative';
   diagnosis.soilCondition = soilCondition || 'Alluvial Loamy Soil';
   diagnosis.location = location || 'Karnataka, India';
+
+  // Generate concise, farmer-friendly 5-part structured description
+  diagnosis.structuredDescription = getStructuredDiseaseDescription({
+    cropName: diagnosis.plantName || cropType || 'Crop',
+    diseaseName: diagnosis.diseaseName || 'Plant Condition',
+    healthStatus: diagnosis.healthStatus,
+    confidence: diagnosis.confidence,
+    severity: diagnosis.diseaseSeverity || 'Moderate',
+    symptoms: diagnosis.visualSymptoms || diagnosis.symptoms || [],
+    causes: diagnosis.possibleCauses || [],
+    pathogen: diagnosis.pathogen || ''
+  });
 
   return diagnosis;
 }

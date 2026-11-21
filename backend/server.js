@@ -63,10 +63,15 @@ app.use(cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id']
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id', 'X-Razorpay-Signature']
 }));
 
-app.use(express.json({ limit: JSON_BODY_LIMIT_BYTES }));
+app.use(express.json({ 
+  limit: JSON_BODY_LIMIT_BYTES,
+  verify: (req, res, buf) => {
+    req.rawBody = buf;
+  }
+}));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 // Serve dynamic uploads (supporting /tmp in serverless environments) and static images
 const tmpUploadsDir = path.join(os.tmpdir(), 'beejtobaazar', 'uploads');

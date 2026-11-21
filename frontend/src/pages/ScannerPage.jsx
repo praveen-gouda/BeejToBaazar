@@ -40,6 +40,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { scanCropLeaf, getSampleLeaves } from '../api/client';
+import { ensureStructuredDescription } from '../services/diseaseDescriptionClient';
 
 export default function ScannerPage() {
   const { 
@@ -477,6 +478,18 @@ export default function ScannerPage() {
   const displayChemical = localizedData?.chemicalTreatment?.length > 0 ? localizedData.chemicalTreatment : (diagnosisResult?.treatment?.chemical || diagnosisResult?.chemicalTreatment || []);
   const displayPrevention = localizedData?.prevention?.length > 0 ? localizedData.prevention : (diagnosisResult?.prevention || []);
   const prescription = diagnosisResult?.prescription || null;
+
+  // Concise 5-Part Agricultural Description (Sections A, B, C, D, E)
+  const structuredDesc = useMemo(() => {
+    return ensureStructuredDescription({
+      ...diagnosisResult,
+      plantName: displayCrop,
+      diseaseName: displayDiseaseName,
+      severity: displaySeverity,
+      visualSymptoms: displaySymptoms,
+      possibleCauses: displayCauses
+    });
+  }, [diagnosisResult, displayCrop, displayDiseaseName, displaySeverity, displaySymptoms, displayCauses]);
 
   // Two Specific CIBRC / ICAR Recommendations (Module 2 & 3)
   const recs = diagnosisResult?.intelligentRecommendations || {};
@@ -1283,36 +1296,132 @@ export default function ScannerPage() {
             </button>
           </div>
 
-          {/* TAB 1: PATHOGEN & SYMPTOMS */}
+          {/* TAB 1: CONCISE 5-PART DISEASE REPORT & ADVISORY */}
           {activeResultTab === 'diagnosis' && (
             <div className="space-y-6 animate-fadeIn">
-              {/* Quick Jump to Specific Recommendations */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-agri-50 border border-blue-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-2xs">
-                <div className="flex items-center gap-2.5">
-                  <Pill className="w-4 h-4 text-blue-600 shrink-0" />
-                  <span className="text-slate-800">
-                    <strong>Two Specific CIBRC & ICAR Recommendations</strong> are available for this {displayCrop} diagnosis.
+              
+              {/* Caution Banner for Low Confidence / Uncertain Predictions */}
+              {(lowConfidence || diagnosisResult.confidence === 'Low' || diagnosisResult.healthStatus === 'Unable to Determine') && (
+                <div className="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 flex items-start gap-3 shadow-sm animate-fadeIn">
+                  <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <h4 className="text-xs sm:text-sm font-bold text-amber-900 font-display">
+                      Agronomist Verification Advised (Low Diagnostic Confidence)
+                    </h4>
+                    <p className="text-xs text-amber-800 leading-relaxed">
+                      Symptoms on this leaf cannot be confirmed with high diagnostic certainty from this photograph alone. We strongly advise taking 2-3 leaf samples to your nearest <strong>Krishi Vigyan Kendra (KVK)</strong> or local Agricultural Extension Officer before applying any chemical spray.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* SECTION E: Quick Shopping-Style Summary (Inspired by Amazon & Flipkart Product Cards) */}
+              <div className="bg-gradient-to-br from-white via-slate-50 to-emerald-50/50 rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-agri-300/80 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-agri-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                      Section E • Quick Shopping Summary
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">
+                      Standard Agricultural Product Card
+                    </span>
+                  </div>
+                  <span className="text-xs text-agri-700 font-mono font-semibold">
+                    {displayCrop} • {displayDiseaseName}
                   </span>
                 </div>
-                <button
-                  onClick={() => setActiveResultTab('prescription')}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-2xs shrink-0 self-stretch sm:self-auto text-center"
-                >
-                  View Two Recommendations →
-                </button>
+
+                <div className="space-y-3">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-black text-slate-950 font-display">
+                      {structuredDesc.shoppingSummary.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                      {structuredDesc.shoppingSummary.oneLineSummary}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                        Key Symptoms
+                      </span>
+                      <p className="text-xs font-semibold text-slate-800 line-clamp-2">
+                        {structuredDesc.shoppingSummary.keySymptoms}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                        Main Impact
+                      </span>
+                      <p className="text-xs font-semibold text-amber-800 line-clamp-2">
+                        {structuredDesc.shoppingSummary.mainImpact}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                        Recommended Next Action
+                      </span>
+                      <p className="text-xs font-semibold text-emerald-800 line-clamp-2">
+                        {structuredDesc.shoppingSummary.recommendedNextAction}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 text-xs">
+                  <span className="text-slate-500">
+                    Need tailored treatment dosages & fertilizer schedule?
+                  </span>
+                  <button
+                    onClick={() => setActiveResultTab('prescription')}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-agri-600 hover:bg-agri-700 text-white font-bold transition shadow-xs"
+                  >
+                    <span>View CIBRC Prescriptions</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
+              {/* Grid for A, B, C, D */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Symptoms Card */}
+                
+                {/* SECTION A: Disease Overview (40-60 words) */}
+                <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 space-y-4">
+                  <div className="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-3">
+                    <BookOpen className="w-5 h-5 text-agri-600 shrink-0" />
+                    <div>
+                      <span className="text-[10px] font-extrabold text-agri-600 uppercase tracking-wider block">Section A</span>
+                      <h3 className="font-bold text-base sm:text-lg font-display">
+                        Disease Overview
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {structuredDesc.overview}
+                  </p>
+                  {diagnosisResult.pathogen && (
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                      <strong>Causal Organism / Pathogen:</strong> {diagnosisResult.pathogen}
+                    </div>
+                  )}
+                </div>
+
+                {/* SECTION B: Visible Symptoms (3-5 short bullets) */}
                 <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 space-y-4">
                   <div className="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-3">
                     <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
-                    <h3 className="font-bold text-base sm:text-lg font-display">
-                      {t('scanner.symptomsTitle')}
-                    </h3>
+                    <div>
+                      <span className="text-[10px] font-extrabold text-amber-600 uppercase tracking-wider block">Section B</span>
+                      <h3 className="font-bold text-base sm:text-lg font-display">
+                        Visible Symptoms
+                      </h3>
+                    </div>
                   </div>
-                  <ul className="space-y-3">
-                    {displaySymptoms.map((symptom, i) => (
+                  <ul className="space-y-2.5">
+                    {structuredDesc.symptoms.map((symptom, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
                         <span className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0" />
                         <span>{symptom}</span>
@@ -1321,29 +1430,59 @@ export default function ScannerPage() {
                   </ul>
                 </div>
 
-                {/* Root Causes Card */}
+                {/* SECTION C: Crop Damage (20-35 words) */}
                 <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 space-y-4">
                   <div className="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-3">
-                    <Layers className="w-5 h-5 text-blue-500 shrink-0" />
-                    <h3 className="font-bold text-base sm:text-lg font-display">
-                      {t('scanner.causesTitle')}
-                    </h3>
+                    <Activity className="w-5 h-5 text-red-500 shrink-0" />
+                    <div>
+                      <span className="text-[10px] font-extrabold text-red-600 uppercase tracking-wider block">Section C</span>
+                      <h3 className="font-bold text-base sm:text-lg font-display">
+                        Crop Damage & Yield Impact
+                      </h3>
+                    </div>
                   </div>
-                  <ul className="space-y-3">
-                    {displayCauses.map((cause, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        <span className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0" />
-                        <span>{cause}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {structuredDesc.cropDamage}
+                  </p>
+                  <div className="p-3 rounded-xl bg-red-50/70 border border-red-200 text-xs text-red-900 flex items-center justify-between">
+                    <span>Severity Assessment:</span>
+                    <strong className="font-bold">{displaySeverity}</strong>
+                  </div>
                 </div>
+
+                {/* SECTION D: Recommended Treatment & Safety Guidance */}
+                <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 space-y-4">
+                  <div className="flex items-center gap-2 text-slate-900 border-b border-slate-100 pb-3">
+                    <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <div>
+                      <span className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider block">Section D</span>
+                      <h3 className="font-bold text-base sm:text-lg font-display">
+                        Recommended Treatment & Safety Advice
+                      </h3>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {structuredDesc.treatment.guidance}
+                    </p>
+                    <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 space-y-1">
+                      <strong className="flex items-center gap-1.5 text-amber-900">
+                        <Info className="w-3.5 h-3.5 text-amber-700" />
+                        <span>Responsible Handling & Label Advice:</span>
+                      </strong>
+                      <p className="text-[11px] text-amber-900/90 leading-relaxed">
+                        {structuredDesc.treatment.safetyPrecautions}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
               </div>
 
               {/* Spread conditions & limitations */}
               {diagnosisResult.diagnosisLimitations?.length > 0 && (
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-                  <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                  <span className="font-bold text-slate-800 flex items-center gap-1.5 font-display">
                     <Info className="w-4 h-4 text-slate-500" />
                     <span>Scientific Diagnostic Boundaries & Limitations:</span>
                   </span>

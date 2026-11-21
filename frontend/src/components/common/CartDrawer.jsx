@@ -54,7 +54,11 @@ export default function CartDrawer({ isOpen, onClose }) {
     setPaymentSession(null);
     setPendingOrder(null);
     clearCart();
-    showToast('Payment received! Fertilizer order confirmed.', 'success');
+    if (confirmedOrder?.status === 'UNDER_VERIFICATION') {
+      showToast('UTR registered! Order under bank verification.', 'info');
+    } else {
+      showToast('Payment received! Fertilizer order confirmed.', 'success');
+    }
   };
 
   return (
@@ -84,11 +88,15 @@ export default function CartDrawer({ isOpen, onClose }) {
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {orderSuccess ? (
               <div className="p-6 text-center space-y-4">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-glow">
+                <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto ${
+                  orderSuccess.status === 'UNDER_VERIFICATION'
+                    ? 'bg-amber-100 text-amber-600 border-2 border-amber-300'
+                    : 'bg-emerald-100 text-emerald-600 shadow-glow'
+                }`}>
                   <ShieldCheck className="w-8 h-8" />
                 </div>
                 <h4 className="text-xl font-bold text-slate-900 font-display">
-                  Order Successfully Placed!
+                  {orderSuccess.status === 'UNDER_VERIFICATION' ? 'Order Under Bank Verification' : 'Order Successfully Placed!'}
                 </h4>
                 <p className="text-sm text-slate-600">
                   Order ID: <span className="font-mono font-semibold text-agri-700">{orderSuccess.orderId}</span>
@@ -107,12 +115,18 @@ export default function CartDrawer({ isOpen, onClose }) {
                     <span className="font-bold text-emerald-700">₹{orderSuccess.totalAmount}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Payment:</span>
-                    <span className="font-semibold text-slate-800">{orderSuccess.paymentMethod}</span>
+                    <span className="text-slate-500">Payment Status:</span>
+                    <span className={`font-semibold ${
+                      orderSuccess.status === 'UNDER_VERIFICATION' ? 'text-amber-700' : 'text-emerald-700'
+                    }`}>
+                      {orderSuccess.status === 'UNDER_VERIFICATION' ? 'Under Bank Verification (UTR)' : orderSuccess.paymentMethod || 'Confirmed'}
+                    </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Estimated Delivery:</span>
-                    <span className="font-semibold text-agri-600">Within 24-48 Hours</span>
+                    <span className="text-slate-500">Delivery Status:</span>
+                    <span className="font-semibold text-agri-600">
+                      {orderSuccess.status === 'UNDER_VERIFICATION' ? 'Dispatches upon bank clearance' : 'Within 24-48 Hours'}
+                    </span>
                   </div>
                 </div>
                 <button

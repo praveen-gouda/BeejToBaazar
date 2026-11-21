@@ -47,7 +47,8 @@ export default {
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Plus Jakarta Sans', 'sans-serif'],
+        display: ['Bricolage Grotesque', 'Outfit', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Plus Jakarta Sans', 'sans-serif'],
+        heading: ['Bricolage Grotesque', 'Outfit', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Plus Jakarta Sans', 'sans-serif'],
       },
       boxShadow: {
         'glow': '0 0 25px -5px rgba(22, 163, 74, 0.3)',
