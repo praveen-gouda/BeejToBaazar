@@ -267,7 +267,7 @@ export default function SoilHealthPage({ embedded = false }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Upload or Pick Soil */}
           <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 space-y-6">
-            <h3 className="text-lg font-bold text-slate-900 font-display">Upload Soil Photograph or Select Texture</h3>
+            <h3 className="text-2xl font-extrabold text-slate-900 font-display tracking-normal">Upload Soil Photograph or Select Texture</h3>
             <p className="text-xs text-slate-500">
               Capture topsoil from 0-15 cm depth in your field to identify soil taxonomy and physical drainage.
             </p>
@@ -334,7 +334,7 @@ export default function SoilHealthPage({ embedded = false }) {
           <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <span className="text-[11px] font-bold text-agri-700 uppercase tracking-wider">SELECTED SOIL PROFILE</span>
-              <h3 className="text-xl font-black text-slate-900 font-display">{selectedSoil.type}</h3>
+              <h3 className="text-2xl font-extrabold text-slate-900 font-display tracking-normal">{selectedSoil.type}</h3>
 
               <div className="space-y-3 text-xs">
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">

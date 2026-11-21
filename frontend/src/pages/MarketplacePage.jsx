@@ -274,24 +274,24 @@ export default function MarketplacePage() {
               <div className="p-5 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-bold text-slate-950 font-display">
+                    <h3 className="text-lg font-extrabold text-slate-950 font-display tracking-normal">
                       {listing.cropName}
                     </h3>
-                    <p className="text-xs text-slate-500">
-                      Variety: <strong className="text-slate-800">{listing.variety}</strong>
+                    <p className="text-xs text-slate-600 font-medium">
+                      Variety: <strong className="text-slate-900 font-semibold">{listing.variety}</strong>
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-base font-black text-emerald-700 font-display">
+                    <span className="text-lg font-extrabold text-emerald-700 font-display tabular-nums tracking-normal">
                       ₹{listing.pricePerUnit}
                     </span>
-                    <span className="text-[10px] text-slate-400 block font-medium">
+                    <span className="text-[10px] text-slate-600 block font-semibold">
                       per {listing.unit.replace('s', '')}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                   {listing.description}
                 </p>
 

@@ -102,7 +102,7 @@ export default function WeatherPage() {
             </div>
             <div>
               <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">Current Farm Location</span>
-              <h2 className="text-2xl font-black font-display text-white">{current.location || weatherData.district?.name || 'Karnataka'}</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-white tracking-normal">{current.location || weatherData.district?.name || 'Karnataka'}</h2>
             </div>
           </div>
           <span className="text-xs font-medium text-slate-400 self-start sm:self-auto bg-white/5 px-3 py-1 rounded-full border border-white/10">
@@ -148,10 +148,17 @@ export default function WeatherPage() {
           </div>
 
           {/* Soil Moisture */}
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-            <span className="text-slate-400 text-xs font-medium block">Soil Moisture</span>
-            <div className="text-lg font-black font-display text-emerald-400 truncate">{current.soilMoisture || weatherData.soilProfile?.moisture?.status || 'Good (68%)'}</div>
-            <span className="text-[11px] text-slate-300">UV Index: {current.uvIndex || '6 (Moderate)'}</span>
+          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
+            <div>
+              <span className="text-slate-300 text-xs font-semibold block mb-1">Soil Moisture</span>
+              <div className="text-base sm:text-lg font-extrabold font-display text-emerald-400 leading-snug break-words">
+                {current.soilMoisture || weatherData.soilProfile?.moisture?.status || 'Good (68%)'}
+              </div>
+            </div>
+            <div className="pt-2 mt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+              <span>UV Index:</span>
+              <span className="font-bold text-amber-300">{current.uvIndex || '6 (Moderate)'}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -185,7 +192,7 @@ export default function WeatherPage() {
                 {adv.type === 'info' && <Droplets className="w-5 h-5 text-blue-600" />}
               </div>
 
-              <h4 className="text-base font-bold font-display">{adv.title}</h4>
+              <h4 className="text-lg font-extrabold font-display tracking-normal">{adv.title}</h4>
               <p className="text-xs leading-relaxed opacity-90">{adv.description || adv.recommendation}</p>
             </div>
           ))}

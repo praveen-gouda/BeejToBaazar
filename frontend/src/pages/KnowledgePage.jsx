@@ -280,7 +280,7 @@ export default function KnowledgePage() {
                         <span>{articleReadTime}</span>
                       </span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-950 font-display group-hover:text-purple-600 transition">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-950 font-display group-hover:text-agri-700 transition leading-snug">
                       {articleTitle}
                     </h3>
                     <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">

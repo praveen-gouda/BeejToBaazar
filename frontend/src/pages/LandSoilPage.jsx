@@ -52,7 +52,7 @@ export default function LandSoilPage({ defaultSubTab = 'soil' }) {
                 <Layers className="w-3.5 h-3.5 text-agri-600" />
                 <span>Agricultural Land Intelligence</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black text-slate-950 font-display tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 font-display tracking-normal leading-tight">
                 Smart Land & Soil Intelligence
               </h1>
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl">

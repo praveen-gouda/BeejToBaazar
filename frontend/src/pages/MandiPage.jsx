@@ -289,7 +289,7 @@ export default function MandiPage() {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-bold text-slate-950 font-display">
+                          <h3 className="text-lg font-extrabold text-slate-950 font-display tracking-normal">
                             {m.commodity}
                           </h3>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
@@ -313,16 +313,16 @@ export default function MandiPage() {
                     {/* Price Metrics Grid */}
                     <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded-2xl border border-slate-100 text-center">
                       <div>
-                        <span className="text-[10px] text-slate-400 block font-medium">Min Rate</span>
-                        <span className="text-xs font-bold text-slate-700">₹{m.minPrice}</span>
+                        <span className="text-[10px] text-slate-600 block font-semibold">Min Rate</span>
+                        <span className="text-xs font-bold text-slate-800 tabular-nums">₹{m.minPrice}</span>
                       </div>
                       <div className="border-x border-slate-200">
-                        <span className="text-[10px] text-slate-500 block font-bold">Modal (Auction)</span>
-                        <span className="text-sm font-black text-slate-950 font-display">₹{m.modalPrice}</span>
+                        <span className="text-[10px] text-slate-700 block font-bold">Modal (Auction)</span>
+                        <span className="text-sm font-extrabold text-slate-950 font-display tabular-nums">₹{m.modalPrice}</span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-400 block font-medium">Max Rate</span>
-                        <span className="text-xs font-bold text-slate-700">₹{m.maxPrice}</span>
+                        <span className="text-[10px] text-slate-600 block font-semibold">Max Rate</span>
+                        <span className="text-xs font-bold text-slate-800 tabular-nums">₹{m.maxPrice}</span>
                       </div>
                     </div>
 
@@ -430,12 +430,12 @@ export default function MandiPage() {
 
                       return (
                         <div key={i} className="flex-1 flex flex-col items-center gap-1 z-10">
-                          <span className="text-[9px] text-emerald-300 font-bold">₹{h.price}</span>
+                          <span className="text-xs text-emerald-300 font-bold tabular-nums">₹{h.price}</span>
                           <div
                             className="w-full max-w-[28px] rounded-t-lg bg-gradient-to-t from-agri-600 to-emerald-400"
                             style={{ height: `${heightPercent}%` }}
                           />
-                          <span className="text-[9px] text-slate-400">{h.date}</span>
+                          <span className="text-xs text-slate-300 font-semibold">{h.date}</span>
                         </div>
                       );
                     })}

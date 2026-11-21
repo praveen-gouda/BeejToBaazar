@@ -32,7 +32,7 @@ export default function Footer() {
               <p className="text-xs uppercase font-bold tracking-wider text-agri-400">
                 Government of India Free Farmer Helpline
               </p>
-              <h3 className="text-xl md:text-2xl font-black text-white font-display">
+              <h3 className="text-xl md:text-2xl font-extrabold text-white font-display tracking-normal">
                 Kisan Call Centre: 1800-180-1551
               </h3>
               <p className="text-xs text-slate-400">
@@ -58,7 +58,7 @@ export default function Footer() {
               <div className="w-10 h-10 rounded-xl bg-agri-600 flex items-center justify-center text-white shadow-glow">
                 <Sprout className="w-6 h-6" />
               </div>
-              <span className="text-2xl font-black text-white tracking-tight font-display">
+              <span className="text-2xl font-extrabold text-white tracking-normal font-display">
                 Beej<span className="text-agri-500">To</span>Baazar
               </span>
             </div>
@@ -73,38 +73,38 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider font-display">
+            <h4 className="text-sm font-extrabold text-white uppercase tracking-wider font-display">
               Platform Features
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <button onClick={() => handleNav('scanner')} className="hover:text-agri-400 transition flex items-center gap-1">
+                <button onClick={() => handleNav('scanner')} className="hover:text-emerald-300 transition flex items-center gap-1">
                   <span>AI Disease Scanner</span>
                   <span className="text-[10px] bg-agri-500/20 text-agri-400 px-1.5 py-0.2 rounded font-semibold">Free</span>
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('mandi')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('mandi')} className="hover:text-emerald-300 transition">
                   Live Mandi Rates Tracker
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('marketplace')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('marketplace')} className="hover:text-emerald-300 transition">
                   Farmer Marketplace (Sell Crop)
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('weather')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('weather')} className="hover:text-emerald-300 transition">
                   Agro-Weather Advisory
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('land-soil')} className="hover:text-agri-400 transition flex items-center gap-1.5">
+                <button onClick={() => handleNav('land-soil')} className="hover:text-emerald-300 transition flex items-center gap-1.5">
                   <span>Smart Land & Soil Intelligence</span>
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('products')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('products')} className="hover:text-emerald-300 transition">
                   Certified Agri Store
                 </button>
               </li>
@@ -113,32 +113,32 @@ export default function Footer() {
 
           {/* Agronomy Resources */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider font-display">
+            <h4 className="text-sm font-extrabold text-white uppercase tracking-wider font-display">
               Farmer Resources
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <button onClick={() => handleNav('knowledge')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('knowledge')} className="hover:text-emerald-300 transition">
                   Crop Cultivation Guides
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('knowledge')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('knowledge')} className="hover:text-emerald-300 transition">
                   PM-KISAN & PMFBY Schemes
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('videos')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('videos')} className="hover:text-emerald-300 transition">
                   Vernacular Video Masterclasses
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('knowledge')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('knowledge')} className="hover:text-emerald-300 transition">
                   Organic Jeevamrutha Guide
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('profile')} className="hover:text-agri-400 transition">
+                <button onClick={() => handleNav('profile')} className="hover:text-emerald-300 transition">
                   My Farm Profile & Logs
                 </button>
               </li>
@@ -147,32 +147,32 @@ export default function Footer() {
 
           {/* Government Direct Portals */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider font-display">
+            <h4 className="text-sm font-extrabold text-white uppercase tracking-wider font-display">
               Official Portals
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <a href="https://enam.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-agri-400 transition flex items-center gap-1">
+                <a href="https://enam.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition flex items-center gap-1">
                   <span>National e-NAM Portal</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
                 </a>
               </li>
               <li>
-                <a href="https://pmkisan.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-agri-400 transition flex items-center gap-1">
+                <a href="https://pmkisan.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition flex items-center gap-1">
                   <span>PM-KISAN Portal</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
                 </a>
               </li>
               <li>
-                <a href="https://pmfby.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-agri-400 transition flex items-center gap-1">
+                <a href="https://pmfby.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition flex items-center gap-1">
                   <span>Crop Insurance (PMFBY)</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
                 </a>
               </li>
               <li>
-                <a href="https://soilhealth.dac.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-agri-400 transition flex items-center gap-1">
+                <a href="https://soilhealth.dac.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition flex items-center gap-1">
                   <span>Soil Health Card Scheme</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                  <ArrowUpRight className="w-3 h-3 text-slate-400" />
                 </a>
               </li>
             </ul>

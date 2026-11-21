@@ -337,7 +337,7 @@ export default function VideosPage() {
                     {/* Title (opens modal on click) */}
                     <h3 
                       onClick={() => setActiveVideo(vid)}
-                      className="text-sm font-bold text-slate-950 font-display line-clamp-2 cursor-pointer group-hover:text-agri-700 transition leading-snug"
+                      className="text-base font-extrabold text-slate-950 font-display line-clamp-3 cursor-pointer group-hover:text-agri-700 transition leading-snug"
                     >
                       {vid.title}
                     </h3>
@@ -361,7 +361,7 @@ export default function VideosPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-bold transition border border-slate-200/80 hover:border-rose-200 shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-800 hover:text-rose-700 text-xs font-bold transition border border-slate-200 hover:border-rose-200 shadow-2xs"
                       title="Open full video in YouTube"
                     >
                       <Play className="w-3 h-3 fill-current text-rose-600" />

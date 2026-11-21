@@ -189,7 +189,7 @@ export default function Navbar({ onOpenCart }) {
               </div>
               <div className="shrink-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base sm:text-lg md:text-xl font-black text-slate-950 tracking-tight font-display whitespace-nowrap">
+                  <span className="text-base sm:text-lg md:text-xl font-extrabold text-slate-950 tracking-normal font-display whitespace-nowrap">
                     Beej<span className="text-agri-600">To</span>Baazar
                   </span>
                   <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300/60 hidden sm:inline-block leading-none">
@@ -273,7 +273,7 @@ export default function Navbar({ onOpenCart }) {
 
               {navMoreOpen && (
                 <div className="absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2rem))] w-72 min-w-[18rem] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 animate-fadeIn">
-                  <div className="px-3.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  <div className="px-3.5 py-1 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                     {t('navMore') || 'More Agricultural Tools'}
                   </div>
                   {secondaryNavItems.map((item) => {
@@ -295,7 +295,7 @@ export default function Navbar({ onOpenCart }) {
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-slate-900 leading-snug">{item.label}</p>
-                          <p className="text-[10px] text-slate-400 leading-snug">{item.desc}</p>
+                          <p className="text-[10px] text-slate-600 font-medium leading-snug break-words">{item.desc}</p>
                         </div>
                       </button>
                     );
