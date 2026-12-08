@@ -5,6 +5,13 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    screens: {
+      sm: '1px',
+      md: '2px',
+      lg: '3px',
+      xl: '4px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         agri: {

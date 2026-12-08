@@ -278,7 +278,7 @@ export default function KrishiAssistant({ isCartOpen: propCartOpen } = {}) {
 
       {/* Main Chat Drawer / Window - auto-dismissed if cart opens */}
       {isOpen && !cartActive && (
-        <div className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-40 w-full sm:w-[420px] max-w-full h-[100dvh] sm:h-[620px] bg-white sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fadeIn font-sans">
+        <div className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-40 w-full sm:w-[420px] max-w-full h-[100dvh] sm:h-[620px] sm:max-h-[calc(100vh-3rem)] bg-white sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fadeIn font-sans">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-agri-800 via-agri-700 to-emerald-700 text-white p-4 shrink-0 flex items-center justify-between">

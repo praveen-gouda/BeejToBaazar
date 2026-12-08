@@ -66,9 +66,13 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-secondary);
+    min-width: 1280px;
+    overflow-x: auto;
   }
 
   body {
+    min-width: 1280px;
+    overflow-x: auto;
     font-family: var(--font-secondary);
     font-weight: 500;
     font-size: 16px;
@@ -77,6 +81,10 @@
     color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-width: 1280px;
   }
 
   /* --------------------------------------------------------------------------
@@ -98,24 +106,16 @@
     line-height: 1.15;
   }
 
-  /* Page H1: 48px desktop (32px mobile), line-height 1.1, letter-spacing -0.01em */
+  /* Page H1: 48px desktop, line-height 1.1, letter-spacing -0.01em */
   h1,
   .page-title {
     font-family: var(--font-primary);
     font-stretch: 100%;
     font-variation-settings: "opsz" auto, "wdth" 100;
     font-weight: 800;
-    font-size: 2rem; /* 32px */
-    letter-spacing: 0;
-    line-height: 1.15;
-  }
-  @media (min-width: 768px) {
-    h1,
-    .page-title {
-      font-size: 3rem; /* 48px */
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
+    font-size: 3rem; /* 48px */
+    letter-spacing: -0.01em;
+    line-height: 1.1;
   }
 
   /* Homepage Hero: 56px desktop, 800, line-height 1.1 */
@@ -125,30 +125,28 @@
     font-stretch: 100%;
     font-variation-settings: "opsz" auto, "wdth" 100;
     font-weight: 800;
-    font-size: 2.25rem; /* 36px */
-    letter-spacing: 0;
-    line-height: 1.15;
-  }
-  @media (min-width: 640px) {
-    .hero-headline,
-    .hero-heading {
-      font-size: 2.75rem; /* 44px */
-      line-height: 1.12;
-    }
-  }
-  @media (min-width: 1024px) {
-    .hero-headline,
-    .hero-heading {
-      font-size: 3.5rem; /* 56px */
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-    }
+    font-size: 3.5rem; /* 56px */
+    letter-spacing: -0.01em;
+    line-height: 1.1;
   }
 
-  /* H2 section titles: 30-32px desktop (24px mobile), 800, line-height 1.15 */
+  /* H2 section titles: 32px desktop, 800, line-height 1.15 */
   h2,
   .section-heading,
   .section-title {
+    font-family: var(--font-primary);
+    font-stretch: 100%;
+    font-variation-settings: "opsz" auto, "wdth" 100;
+    font-weight: 800;
+    font-size: 2rem; /* 32px */
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  /* H3 panel titles: 24px desktop, 800, line-height 1.2 */
+  h3,
+  .panel-title,
+  .dashboard-heading {
     font-family: var(--font-primary);
     font-stretch: 100%;
     font-variation-settings: "opsz" auto, "wdth" 100;
@@ -157,37 +155,8 @@
     letter-spacing: 0;
     line-height: 1.2;
   }
-  @media (min-width: 768px) {
-    h2,
-    .section-heading,
-    .section-title {
-      font-size: 2rem; /* 32px */
-      line-height: 1.15;
-    }
-  }
 
-  /* H3 panel titles: 22-24px desktop (20px mobile), 800, line-height 1.2 */
-  h3,
-  .panel-title,
-  .dashboard-heading {
-    font-family: var(--font-primary);
-    font-stretch: 100%;
-    font-variation-settings: "opsz" auto, "wdth" 100;
-    font-weight: 800;
-    font-size: 1.25rem; /* 20px */
-    letter-spacing: 0;
-    line-height: 1.25;
-  }
-  @media (min-width: 768px) {
-    h3,
-    .panel-title,
-    .dashboard-heading {
-      font-size: 1.5rem; /* 24px */
-      line-height: 1.2;
-    }
-  }
-
-  /* Card titles & Product titles: 16-18px desktop, 800 */
+  /* Card titles & Product titles: 18px desktop, 800 */
   h4,
   .card-heading,
   .card-title,
@@ -199,20 +168,9 @@
     font-stretch: 100%;
     font-variation-settings: "opsz" auto, "wdth" 100;
     font-weight: 800;
-    font-size: 1rem; /* 16px */
+    font-size: 1.125rem; /* 18px */
     letter-spacing: 0;
     line-height: 1.3;
-  }
-  @media (min-width: 768px) {
-    h4,
-    .card-heading,
-    .card-title,
-    .product-title,
-    .product-name,
-    .modal-title,
-    .dialog-title {
-      font-size: 1.125rem; /* 18px */
-    }
   }
 
   h5, h6 {
