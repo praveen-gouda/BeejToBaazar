@@ -1,18 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import { getGeminiApiKey, getGeminiCandidateModels } from './geminiConfig.js';
 
-const DEFAULT_VISION_MODEL = 'gemini-flash-lite-latest';
+const DEFAULT_VISION_MODEL = 'gemini-2.5-flash-lite';
 const FALLBACK_VISION_MODELS = [
+  'gemini-2.5-flash-lite',
   'gemini-flash-lite-latest',
   'gemini-2.5-flash',
   'gemini-flash-latest',
-  'gemini-2.5-pro',
   'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-3.8-flash'
+  'gemini-2.0-flash',
 ];
 const SUPPORTED_IMAGE_MODELS = new Set([DEFAULT_VISION_MODEL, ...FALLBACK_VISION_MODELS]);
-const REQUEST_TIMEOUT_MS = 50_000;
+const REQUEST_TIMEOUT_MS = 16_000;
+const TOTAL_DIAGNOSIS_DEADLINE_MS = 45_000;
 
 const plantAnalysisSchema = {
   type: 'OBJECT',
@@ -109,10 +109,20 @@ function isDevelopment() {
   return process.env.NODE_ENV !== 'production';
 }
 
-async function executeGeminiRequest(modelName, apiKey, image, prompt, requestId) {
+async function executeGeminiRequest(modelName, apiKey, image, prompt, requestId, timeoutMs = REQUEST_TIMEOUT_MS) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+  const generationConfig = {
+    responseMimeType: 'application/json',
+    responseSchema: plantAnalysisSchema,
+    temperature: 0.1,
+  };
+
+  if (modelName === 'gemini-2.5-flash') {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
 
   try {
     let response;
@@ -130,11 +140,7 @@ async function executeGeminiRequest(modelName, apiKey, image, prompt, requestId)
               { inlineData: { mimeType: image.mimeType, data: image.buffer.toString('base64') } },
             ],
           }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: plantAnalysisSchema,
-            temperature: 0.1,
-          },
+          generationConfig,
         }),
         signal: controller.signal,
       });
@@ -202,15 +208,30 @@ async function requestPlantAnalysis({ image, filename, scanId, context = {} }) {
   }
 
   const candidateModels = getCandidateModels();
+  const startedAt = Date.now();
   let lastError = null;
 
   for (const model of candidateModels) {
+    const remainingMs = TOTAL_DIAGNOSIS_DEADLINE_MS - (Date.now() - startedAt);
+    if (remainingMs < 3000) {
+      console.warn(`[AI Doctor ${requestId}] Stopping fallback retries after reaching overall deadline.`);
+      break;
+    }
+    const perAttemptTimeoutMs = Math.min(REQUEST_TIMEOUT_MS, remainingMs);
+
     try {
       if (isDevelopment()) {
         console.info(`[AI Doctor ${requestId}] Attempting Gemini model: ${model}`);
       }
 
-      const { response, status } = await executeGeminiRequest(model, apiKey, image, prompt, requestId);
+      const { response, status } = await executeGeminiRequest(
+        model,
+        apiKey,
+        image,
+        prompt,
+        requestId,
+        perAttemptTimeoutMs,
+      );
 
       if (status === 401 || status === 403) {
         throw createVisionError(

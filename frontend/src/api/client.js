@@ -32,20 +32,79 @@ function imageBlobFromDataUrl(dataUrl) {
   };
 }
 
+const MAX_CLIENT_IMAGE_DIMENSION = 1280;
+const CLIENT_COMPRESS_THRESHOLD_BYTES = 350 * 1024;
+
+async function optimizeImageBlobForUpload(blob, filename) {
+  if (
+    typeof document === 'undefined' ||
+    typeof createImageBitmap === 'undefined' ||
+    !(blob instanceof Blob)
+  ) {
+    return { blob, filename };
+  }
+
+  // Keep already-compact standard images untouched unless oversized
+  if (blob.size <= CLIENT_COMPRESS_THRESHOLD_BYTES && blob.type === 'image/jpeg') {
+    return { blob, filename };
+  }
+
+  try {
+    const bitmap = await createImageBitmap(blob);
+    const maxSide = Math.max(bitmap.width, bitmap.height);
+    const shouldResize = maxSide > MAX_CLIENT_IMAGE_DIMENSION || blob.size > CLIENT_COMPRESS_THRESHOLD_BYTES;
+
+    if (!shouldResize) {
+      bitmap.close?.();
+      return { blob, filename };
+    }
+
+    const scale = maxSide > MAX_CLIENT_IMAGE_DIMENSION ? MAX_CLIENT_IMAGE_DIMENSION / maxSide : 1;
+    const targetWidth = Math.max(1, Math.round(bitmap.width * scale));
+    const targetHeight = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      bitmap.close?.();
+      return { blob, filename };
+    }
+    ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
+    bitmap.close?.();
+
+    const compressedBlob = await new Promise((resolve) =>
+      canvas.toBlob((out) => resolve(out), 'image/jpeg', 0.84),
+    );
+
+    if (compressedBlob && compressedBlob.size > 0 && compressedBlob.size < blob.size) {
+      const baseName = (filename || 'scanner-upload').replace(/\.[^.]+$/, '');
+      return { blob: compressedBlob, filename: `${baseName}.jpg` };
+    }
+  } catch {
+    // Fall back safely to original image blob
+  }
+
+  return { blob, filename };
+}
+
 async function createDiagnosisFormData(imageFile, imageSource) {
   const formData = new FormData();
 
   if (typeof Blob !== 'undefined' && imageFile instanceof Blob) {
-    const filename = typeof File !== 'undefined' && imageFile instanceof File
+    const rawName = typeof File !== 'undefined' && imageFile instanceof File
       ? imageFile.name
       : 'scanner-upload.jpg';
-    formData.append('image', imageFile, filename);
+    const optimized = await optimizeImageBlobForUpload(imageFile, rawName);
+    formData.append('image', optimized.blob, optimized.filename);
     return formData;
   }
 
   if (typeof imageSource === 'string' && imageSource.startsWith('data:')) {
     const { blob, filename } = imageBlobFromDataUrl(imageSource);
-    formData.append('image', blob, filename);
+    const optimized = await optimizeImageBlobForUpload(blob, filename);
+    formData.append('image', optimized.blob, optimized.filename);
   } else if (typeof imageSource === 'string') {
     const url = new URL(imageSource, window.location.href);
     const isAllowedOrigin = url.origin === window.location.origin ||
@@ -63,7 +122,8 @@ async function createDiagnosisFormData(imageFile, imageSource) {
       throw new TypeError('The selected sample is not a valid image.');
     }
     const filename = url.pathname.split('/').pop() || 'scanner-sample.jpg';
-    formData.append('image', blob, filename);
+    const optimized = await optimizeImageBlobForUpload(blob, filename);
+    formData.append('image', optimized.blob, optimized.filename);
   }
 
   return formData;

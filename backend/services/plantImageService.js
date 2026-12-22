@@ -139,7 +139,7 @@ export async function preprocessPlantImage(buffer, uploadMimeType) {
 
     let processed;
     try {
-      for (const quality of [90, 85, 80, 75]) {
+      for (const quality of [82, 74, 65]) {
         processed = await sharp(buffer, {
           failOn: 'error',
           limitInputPixels: MAX_PIXELS,
@@ -147,15 +147,13 @@ export async function preprocessPlantImage(buffer, uploadMimeType) {
         })
           .rotate()
           .resize({
-            width: 2048,
-            height: 2048,
+            width: 1280,
+            height: 1280,
             fit: 'inside',
             withoutEnlargement: true,
           })
           .jpeg({
             quality,
-            chromaSubsampling: '4:4:4',
-            mozjpeg: true,
           })
           .toBuffer();
 

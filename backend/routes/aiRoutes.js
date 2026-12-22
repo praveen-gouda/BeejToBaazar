@@ -94,7 +94,7 @@ function parseImageUpload(req, res, next) {
       fileSize: getMaxImageBytes(),
       fieldSize: MAX_FORM_FIELD_BYTES,
       files: 1,
-      fields: 4,
+      fields: 10,
     },
     fileFilter(request, file, callback) {
       const extension = path.extname(file.originalname).toLowerCase();
