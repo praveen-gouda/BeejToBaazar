@@ -25,16 +25,16 @@ export function getGeminiApiKey() {
   return '';
 }
 
-export function getGeminiCandidateModels(defaultFirst = 'gemini-2.5-flash-lite') {
+export function getGeminiCandidateModels(defaultFirst = 'gemini-3.5-flash-lite') {
   const configured = cleanEnv(process.env.GEMINI_MODEL);
   const models = [
     ...(configured ? [configured] : []),
     defaultFirst,
+    'gemini-3.5-flash',
+    'gemini-3.1-flash-lite',
     'gemini-flash-lite-latest',
     'gemini-2.5-flash',
     'gemini-flash-latest',
-    'gemini-3.5-flash-lite',
-    'gemini-2.0-flash',
   ];
   return Array.from(new Set(models));
 }

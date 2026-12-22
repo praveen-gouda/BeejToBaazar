@@ -1,18 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import { getGeminiApiKey, getGeminiCandidateModels } from './geminiConfig.js';
 
-const DEFAULT_VISION_MODEL = 'gemini-2.5-flash-lite';
+const DEFAULT_VISION_MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_VISION_MODELS = [
-  'gemini-2.5-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.1-flash-lite',
   'gemini-flash-lite-latest',
   'gemini-2.5-flash',
   'gemini-flash-latest',
-  'gemini-3.5-flash-lite',
-  'gemini-2.0-flash',
 ];
 const SUPPORTED_IMAGE_MODELS = new Set([DEFAULT_VISION_MODEL, ...FALLBACK_VISION_MODELS]);
-const REQUEST_TIMEOUT_MS = 16_000;
-const TOTAL_DIAGNOSIS_DEADLINE_MS = 45_000;
+const REQUEST_TIMEOUT_MS = 22_000;
+const TOTAL_DIAGNOSIS_DEADLINE_MS = 48_000;
 
 const plantAnalysisSchema = {
   type: 'OBJECT',
